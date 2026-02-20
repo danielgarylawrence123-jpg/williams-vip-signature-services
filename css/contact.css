@@ -1,0 +1,10 @@
+.contact-strip{padding:56px 0;background:var(--dark);border-top:1px solid rgba(255,255,255,0.04);}
+.contact-strip__inner{display:flex;justify-content:center;gap:70px;flex-wrap:wrap;}
+.contact-strip__item{text-align:center;}
+.contact-strip__icon{margin-bottom:10px;display:flex;justify-content:center;}
+.contact-strip__icon svg{width:20px;height:20px;stroke:var(--gray-light);stroke-width:1.3;fill:none;transition:all .3s;}
+.contact-strip__item:hover .contact-strip__icon svg{stroke:var(--gold);filter:drop-shadow(0 0 10px var(--gold-glow));}
+.contact-strip__label{display:block;font-size:.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-light);margin-bottom:8px;}
+.contact-strip__item a,.contact-strip__item p{font-size:.92rem;font-weight:300;color:var(--gray-lighter);display:block;line-height:1.7;}
+.contact-strip__item a:hover{color:var(--gold);text-shadow:0 0 12px var(--gold-glow);}
+@media(max-width:768px){.contact-strip__inner{gap:36px;}}

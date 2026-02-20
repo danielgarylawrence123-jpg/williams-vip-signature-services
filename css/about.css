@@ -1,0 +1,23 @@
+.about-story{padding:80px 0;background:var(--black-light);}
+.about-story__content{max-width:700px;margin:0 auto;text-align:center;}
+.about-story__content p{font-size:.95rem;font-weight:300;color:var(--gray-lighter);line-height:1.8;margin-bottom:20px;}
+.about-stats{padding:60px 0;background:var(--black-soft);border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04);}
+.about-stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center;}
+.about-stat__number{font-family:var(--font-display);font-size:2.8rem;font-weight:300;font-style:italic;color:var(--white);line-height:1;margin-bottom:6px;}
+.about-stat__label{font-size:.65rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-light);}
+.about-values{padding:80px 0;background:var(--black-light);}
+.about-values__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.about-value{text-align:center;padding:32px 16px;border:1px solid transparent;transition:all .4s ease;}
+.about-value:hover{border-color:rgba(201,168,76,0.2);box-shadow:0 0 24px rgba(201,168,76,0.05);}
+.about-value:hover .about-value__icon svg{stroke:var(--gold);filter:drop-shadow(0 0 10px var(--gold-glow));}
+.about-value__icon{margin-bottom:18px;display:flex;justify-content:center;}
+.about-value__icon svg{width:28px;height:28px;stroke:var(--white);stroke-width:1.2;fill:none;transition:all .4s ease;}
+.about-value h3{font-family:var(--font-display);font-size:1.15rem;font-weight:500;margin-bottom:8px;color:var(--white);}
+.about-value p{font-size:.8rem;font-weight:300;color:var(--gray-light);line-height:1.6;}
+.about-owner{padding:80px 0;background:var(--black-soft);border-top:1px solid rgba(255,255,255,0.04);}
+.about-owner__content{max-width:600px;margin:0 auto;text-align:center;}
+.about-owner__quote{font-family:var(--font-display);font-size:1.4rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.6;margin-bottom:20px;}
+.about-owner__name{font-size:.75rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.about-owner__title{font-size:.8rem;font-weight:300;color:var(--gray-light);}
+@media(max-width:900px){.about-stats__grid,.about-values__grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.about-stats__grid,.about-values__grid{grid-template-columns:1fr;}}

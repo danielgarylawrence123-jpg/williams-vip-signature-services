@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Williams VIP — Signature Services | Luxury Transportation</title>
+    <meta name="description" content="Providenciales' premier luxury transportation service. Over 15 years of elite VIP ground transportation across Turks and Caicos.">
+    <link rel="icon" href="assets/images/logo.jpg">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav"><div class="nav__inner">
+        <a href="index.html" class="nav__logo"><img src="assets/images/logo.jpg" alt="Williams VIP"></a>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="index.html" class="nav__link active">Home</a></li>
+            <li><a href="pages/fleet.html" class="nav__link">Fleet</a></li>
+            <li><a href="pages/about.html" class="nav__link">About</a></li>
+            <li><a href="#booking" class="nav__link">Book</a></li>
+            <li><a href="tel:+16493310861" class="nav__call-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.81.28 1.6.52 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call Now
+            </a></li>
+            <li class="nav__login-wrap">
+                <button class="nav__link--cta" id="loginToggle">Login <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <div class="login-dropdown" id="loginDropdown">
+                    <div class="login-dropdown__tabs">
+                        <button class="login-dropdown__tab active" data-role="Client">Client</button>
+                        <button class="login-dropdown__tab" data-role="Employee">Employee</button>
+                        <button class="login-dropdown__tab" data-role="Admin">Admin</button>
+                    </div>
+                    <form class="login-dropdown__form" id="loginForm">
+                        <div class="form-group"><label>Email Address</label><input type="email" required placeholder="your@email.com"></div>
+                        <div class="form-group"><label>Password</label><input type="password" required placeholder="Enter password"></div>
+                        <div class="login-dropdown__options">
+                            <label class="login-dropdown__remember"><input type="checkbox"><span>Remember me</span></label>
+                            <a href="#" class="login-dropdown__forgot">Forgot?</a>
+                        </div>
+                        <input type="hidden" id="loginRole" value="Client">
+                        <button type="submit" class="btn btn--primary btn--full btn--sm">Sign In</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div></nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero__content">
+            <p class="hero__tagline">Providenciales' Premier</p>
+            <h1 class="hero__title">Williams VIP</h1>
+            <p class="hero__subtitle-brand">Signature Services</p>
+            <div class="hero__divider"></div>
+            <p class="hero__desc">Over 15 years of unparalleled luxury ground transportation across Turks &amp; Caicos</p>
+            <div class="hero__actions">
+                <a href="#booking" class="btn btn--primary">Book Your Ride</a>
+                <a href="#quote" class="btn btn--outline">Request a Quote</a>
+            </div>
+        </div>
+        <div class="hero__scroll"><span>Scroll</span><div class="hero__scroll-line"></div></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services"><div class="container"><div class="services__grid">
+        <div class="services__item"><div class="services__icon"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1L11 12l-2 3H6l-1 1 3 2 2 3 1-1v-3l3-2 3.5 7.3c.3.4.7.5 1.1.3l.5-.3c.4-.2.6-.7.5-1.1z"/></svg></div><h3>Airport Transfers</h3><p>Seamless arrivals and departures from Providenciales International Airport</p></div>
+        <div class="services__item"><div class="services__icon"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div><h3>Hotel &amp; Resort</h3><p>Premium transfers to and from the island's finest resorts and villas</p></div>
+        <div class="services__item"><div class="services__icon"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></div><h3>VIP Experience</h3><p>Bespoke luxury transportation tailored to your every need</p></div>
+        <div class="services__item"><div class="services__icon"><svg viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 4.24-4.24c-1.96-1.96-5.27-1.8-7.43.35l-.7.7-.71.71-.7.71z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></svg></div><h3>Island Tours</h3><p>Explore Providenciales in comfort and style with our guided excursions</p></div>
+    </div></div></section>
+
+    <!-- BOOKING -->
+    <section class="booking" id="booking"><div class="container">
+        <div class="section-header"><p class="section-header__tag">Reservations</p><h2 class="section-header__title">Book Your Ride</h2><div class="section-header__line"></div></div>
+        <form class="booking-form" id="bookingForm">
+            <div class="booking-form__row"><div class="form-group"><label>Full Name</label><input type="text" name="fullName" required placeholder="Your full name"></div><div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="your@email.com"></div><div class="form-group"><label>Phone</label><input type="tel" name="phone" required placeholder="+1 (000) 000-0000"></div></div>
+            <div class="booking-form__row"><div class="form-group"><label>Service Type</label><select id="serviceType" name="serviceType" required><option value="" disabled selected>Select service</option><option value="airport-pickup">Airport Pickup</option><option value="airport-dropoff">Airport Drop-off</option><option value="hotel-transfer">Hotel / Resort Transfer</option><option value="round-trip">Round Trip</option><option value="island-tour">Island Tour</option><option value="custom">Custom / Other</option></select></div><div class="form-group"><label>Vehicle</label><select name="vehicle" required><option value="" disabled selected>Select vehicle</option><option value="tahoe">Chevrolet Tahoe (up to 6)</option><option value="van">Luxury Van (up to 12)</option><option value="any">No Preference</option></select></div><div class="form-group"><label>Passengers</label><input type="number" name="passengers" min="1" max="24" required placeholder="Guests"></div></div>
+            <div class="booking-form__row"><div class="form-group"><label>Pickup Date</label><input type="date" id="pickupDate" name="pickupDate" required></div><div class="form-group"><label>Pickup Time</label><input type="time" name="pickupTime" required></div></div>
+            <div class="booking-form__row"><div class="form-group form-group--full"><label>Pickup Location</label><input type="text" name="pickupLocation" required placeholder="Airport, hotel, or address"></div></div>
+            <div class="booking-form__row"><div class="form-group form-group--full"><label>Drop-off Location</label><input type="text" name="dropoffLocation" required placeholder="Hotel, resort, or address"></div></div>
+            <div class="booking-form__flight-details" id="flightDetails" style="display:none"><div class="booking-form__row"><div class="form-group"><label>Airline</label><input type="text" name="airline" placeholder="e.g. American Airlines"></div><div class="form-group"><label>Flight Number</label><input type="text" name="flightNumber" placeholder="e.g. AA 1234"></div><div class="form-group"><label>Arrival Time</label><input type="time" name="arrivalTime"></div></div></div>
+            <div class="booking-form__row"><div class="form-group form-group--full"><label>Special Requests</label><textarea name="specialRequests" rows="3" placeholder="Child seats, luggage, special occasions..."></textarea></div></div>
+            <button type="submit" class="btn btn--primary btn--full">Confirm Booking Request</button>
+            <p class="booking-form__note">You will receive confirmation with pricing within 1 hour</p>
+        </form>
+    </div></section>
+
+    <!-- QUOTE -->
+    <section class="quote-section" id="quote"><div class="container">
+        <div class="section-header"><p class="section-header__tag">Custom Pricing</p><h2 class="section-header__title">Request a Quote</h2><div class="section-header__line"></div><p class="section-header__subtitle">For special events, multi-day bookings, or custom itineraries</p></div>
+        <form class="quote-form" id="quoteForm">
+            <div class="booking-form__row"><div class="form-group"><label>Full Name</label><input type="text" name="quoteName" required placeholder="Your full name"></div><div class="form-group"><label>Email</label><input type="email" name="quoteEmail" required placeholder="your@email.com"></div><div class="form-group"><label>Phone</label><input type="tel" name="quotePhone" required placeholder="+1 (000) 000-0000"></div></div>
+            <div class="booking-form__row"><div class="form-group form-group--full"><label>Describe Your Needs</label><textarea name="quoteDetails" rows="5" required placeholder="Event details, guests, dates, locations, special requirements..."></textarea></div></div>
+            <button type="submit" class="btn btn--primary btn--full">Submit Quote Request</button>
+        </form>
+    </div></section>
+
+    <!-- CONTACT -->
+    <section class="contact-strip"><div class="container"><div class="contact-strip__inner">
+        <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.81.28 1.6.52 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span class="contact-strip__label">Call Us</span><a href="tel:+16493310861">(649) 331-0861</a><a href="tel:+15613005213">(561) 300-5213</a></div>
+        <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><span class="contact-strip__label">Email</span><a href="mailto:luxury@williamsvip.com">luxury@williamsvip.com</a></div>
+        <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="contact-strip__label">Service Area</span><p>Providenciales, Turks &amp; Caicos</p></div>
+    </div></div></section>
+
+    <!-- FOOTER -->
+    <footer class="footer"><div class="container"><div class="footer__inner">
+        <div class="footer__brand"><img src="assets/images/logo.jpg" alt="Williams VIP" class="footer__logo"><p>&copy; 2025 Williams VIP — Signature Services. All rights reserved.</p></div>
+        <div class="footer__links"><a href="index.html">Home</a><a href="pages/fleet.html">Fleet</a><a href="pages/about.html">About</a><a href="#booking">Book</a></div>
+    </div></div></footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
