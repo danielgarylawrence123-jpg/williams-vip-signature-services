@@ -43,75 +43,123 @@
         <p class="page-hero__subtitle">Premium vehicles maintained to the highest standards for your comfort and safety</p>
     </section>
 
-    <!-- FLEET -->
-    <section class="fleet"><div class="container"><div class="fleet__grid">
+    <!-- FLEET CAROUSEL -->
+    <section class="fleet"><div class="container">
+        <div class="fleet__carousel">
 
-        <div class="fleet-card">
-            <div class="fleet-card__img"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80" alt="Chevrolet Tahoe"></div>
-            <div class="fleet-card__info">
-                <h3>Chevrolet Tahoe</h3>
-                <p class="fleet-card__type">Premium SUV — Unit 1</p>
-                <p>Our flagship SUV delivers commanding presence with plush leather seating, advanced climate control, and ample cargo space for luggage.</p>
-                <div class="fleet-card__specs">
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 6 passengers</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Large luggage capacity</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Tinted privacy glass</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Leather &amp; climate control</div>
+            <!-- SLIDE 1: Tahoe Unit 1 -->
+            <div class="fleet__slide active" data-index="0">
+                <div class="fleet__3d-wrap">
+                    <div class="fleet__3d-stage">
+                        <img class="fleet__vehicle-img" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80" alt="Chevrolet Tahoe Unit 1">
+                    </div>
+                    <div class="fleet__ground-glow"></div>
+                </div>
+                <div class="fleet__info">
+                    <h3>Chevrolet Tahoe</h3>
+                    <span class="fleet__info-type">Premium SUV — Unit 1</span>
+                    <p class="fleet__info-desc">Our flagship SUV delivers commanding presence with plush leather seating, advanced climate control, and ample cargo space for luggage.</p>
+                    <div class="fleet__specs">
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 6 passengers</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Large luggage capacity</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Tinted privacy glass</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Leather &amp; climate control</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="fleet-card">
-            <div class="fleet-card__img"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80" alt="Chevrolet Tahoe"></div>
-            <div class="fleet-card__info">
-                <h3>Chevrolet Tahoe</h3>
-                <p class="fleet-card__type">Premium SUV — Unit 2</p>
-                <p>Identical twin to our flagship, ensuring consistent premium experience. Perfect for couples, families, and executive travel.</p>
-                <div class="fleet-card__specs">
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 6 passengers</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Large luggage capacity</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Tinted privacy glass</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>USB charging &amp; WiFi</div>
+            <!-- SLIDE 2: Tahoe Unit 2 -->
+            <div class="fleet__slide" data-index="1">
+                <div class="fleet__3d-wrap">
+                    <div class="fleet__3d-stage">
+                        <img class="fleet__vehicle-img" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80" alt="Chevrolet Tahoe Unit 2">
+                    </div>
+                    <div class="fleet__ground-glow"></div>
+                </div>
+                <div class="fleet__info">
+                    <h3>Chevrolet Tahoe</h3>
+                    <span class="fleet__info-type">Premium SUV — Unit 2</span>
+                    <p class="fleet__info-desc">Identical twin to our flagship, ensuring consistent premium experience. Perfect for couples, families, and executive travel.</p>
+                    <div class="fleet__specs">
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 6 passengers</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Large luggage capacity</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Tinted privacy glass</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>USB charging &amp; WiFi</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="fleet-card">
-            <div class="fleet-card__img"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&q=80" alt="Luxury Van"></div>
-            <div class="fleet-card__info">
-                <h3>Luxury Van</h3>
-                <p class="fleet-card__type">Group Transport — Unit 3</p>
-                <p>Spacious group transport with premium amenities. Ideal for resort groups, wedding parties, and corporate events.</p>
-                <div class="fleet-card__specs">
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 12 passengers</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Extra luggage space</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Premium interior</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Full A/C system</div>
+            <!-- SLIDE 3: Luxury Van 1 -->
+            <div class="fleet__slide" data-index="2">
+                <div class="fleet__3d-wrap">
+                    <div class="fleet__3d-stage">
+                        <img class="fleet__vehicle-img" src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&q=80" alt="Luxury Van Unit 3">
+                    </div>
+                    <div class="fleet__ground-glow"></div>
+                </div>
+                <div class="fleet__info">
+                    <h3>Luxury Van</h3>
+                    <span class="fleet__info-type">Group Transport — Unit 3</span>
+                    <p class="fleet__info-desc">Spacious group transport with premium amenities. Ideal for resort groups, wedding parties, and corporate events.</p>
+                    <div class="fleet__specs">
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 12 passengers</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Extra luggage space</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Premium interior</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Full A/C system</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="fleet-card">
-            <div class="fleet-card__img"><img src="https://images.unsplash.com/photo-1562620669-98a4368f902e?w=800&q=80" alt="Luxury Van"></div>
-            <div class="fleet-card__info">
-                <h3>Luxury Van</h3>
-                <p class="fleet-card__type">Group Transport — Unit 4</p>
-                <p>Second premium van ensures availability for simultaneous bookings and larger events requiring multiple vehicles.</p>
-                <div class="fleet-card__specs">
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 12 passengers</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Extra luggage space</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Premium interior</div>
-                    <div class="fleet-card__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Entertainment system</div>
+            <!-- SLIDE 4: Luxury Van 2 -->
+            <div class="fleet__slide" data-index="3">
+                <div class="fleet__3d-wrap">
+                    <div class="fleet__3d-stage">
+                        <img class="fleet__vehicle-img" src="https://images.unsplash.com/photo-1562620669-98a4368f902e?w=800&q=80" alt="Luxury Van Unit 4">
+                    </div>
+                    <div class="fleet__ground-glow"></div>
+                </div>
+                <div class="fleet__info">
+                    <h3>Luxury Van</h3>
+                    <span class="fleet__info-type">Group Transport — Unit 4</span>
+                    <p class="fleet__info-desc">Second premium van ensures availability for simultaneous bookings and larger events requiring multiple vehicles.</p>
+                    <div class="fleet__specs">
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 12 passengers</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M18 14V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8"/></svg>Extra luggage space</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="3"/></svg>Premium interior</div>
+                        <div class="fleet__spec"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Entertainment system</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-    </div></div></section>
+            <!-- NAVIGATION -->
+            <div class="fleet__nav">
+                <button class="fleet__arrow" id="fleetPrev" aria-label="Previous vehicle">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="fleet__dots">
+                    <button class="fleet__dot active" data-slide="0"></button>
+                    <button class="fleet__dot" data-slide="1"></button>
+                    <button class="fleet__dot" data-slide="2"></button>
+                    <button class="fleet__dot" data-slide="3"></button>
+                </div>
+                <div class="fleet__counter"><span id="fleetCurrent">1</span> / 4</div>
+                <button class="fleet__arrow" id="fleetNext" aria-label="Next vehicle">
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+
+            <p class="fleet__hint">Hover over vehicle to pause rotation</p>
+
+            <div class="fleet__cta">
+                <a href="../index.html#booking" class="btn btn--primary">Book a Vehicle</a>
+            </div>
+        </div>
+    </div></section>
 
     <!-- CONTACT -->
     <section class="contact-strip"><div class="container"><div class="contact-strip__inner">
         <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.81.28 1.6.52 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span class="contact-strip__label">Call Us</span><a href="tel:+16493310861">(649) 331-0861</a><a href="tel:+15613005213">(561) 300-5213</a></div>
-        <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><span class="contact-strip__label">Email</span><a href="mailto:luxury@williamsvip.com">luxury@williamsvip.com</a></div>
+        <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><span class="contact-strip__label">Email</span><a href="/cdn-cgi/l/email-protection#2b475e535e59526b5c424747424a46585d425b05484446"><span class="__cf_email__" data-cfemail="8ee2fbf6fbfcf7cef9e7e2e2e7efe3fdf8e7fea0ede1e3">[email&#160;protected]</span></a></div>
         <div class="contact-strip__item"><div class="contact-strip__icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="contact-strip__label">Service Area</span><p>Providenciales, Turks &amp; Caicos</p></div>
     </div></div></section>
 
@@ -120,8 +168,55 @@
         <div class="footer__links"><a href="../index.html">Home</a><a href="fleet.html">Fleet</a><a href="about.html">About</a><a href="../index.html#booking">Book</a></div>
     </div></div></footer>
 
-    <script src="../js/nav.js"></script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../js/nav.js"></script>
     <script src="../js/login.js"></script>
     <script src="../js/animations.js"></script>
-</body>
-</html>
+    <script>
+    /* === FLEET CAROUSEL === */
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelectorAll('.fleet__slide');
+        const dots = document.querySelectorAll('.fleet__dot');
+        const counter = document.getElementById('fleetCurrent');
+        const prevBtn = document.getElementById('fleetPrev');
+        const nextBtn = document.getElementById('fleetNext');
+        let current = 0;
+        let direction = 'next';
+
+        function goTo(index, dir) {
+            if (index === current) return;
+            direction = dir || (index > current ? 'next' : 'prev');
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = index;
+            if (current < 0) current = slides.length - 1;
+            if (current >= slides.length) current = 0;
+            // Set animation direction
+            slides[current].classList.remove('reverse');
+            if (direction === 'prev') slides[current].classList.add('reverse');
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+            counter.textContent = current + 1;
+        }
+
+        prevBtn.addEventListener('click', () => goTo(current - 1, 'prev'));
+        nextBtn.addEventListener('click', () => goTo(current + 1, 'next'));
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const target = parseInt(dot.dataset.slide);
+                goTo(target, target > current ? 'next' : 'prev');
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') goTo(current - 1, 'prev');
+            if (e.key === 'ArrowRight') goTo(current + 1, 'next');
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        const carousel = document.querySelector('.fleet__carousel');
+        carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, {passive:true});
+        carousel.addEventListener('touchend', (e) => {
+            const diff = to

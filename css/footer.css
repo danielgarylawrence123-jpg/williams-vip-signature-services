@@ -1,7 +1,7 @@
 .footer{padding:36px 0;background:var(--black);border-top:1px solid var(--dark-mid);}
 .footer__inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
 .footer__brand{display:flex;align-items:center;gap:18px;}
-.footer__logo{height:38px;opacity:.6;}
+.footer__logo{height:52px;opacity:.6;}
 .footer__brand p{font-size:.72rem;color:var(--gray);font-weight:300;}
 .footer__links{display:flex;gap:28px;}
 .footer__links a{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--gray);font-weight:400;}

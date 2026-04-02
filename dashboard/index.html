@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WILLIAMS VIP — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:#0b0e11;--bg-secondary:#12161b;--bg-card:#181d24;--bg-card-hover:#1e252e;
+            --bg-input:#0f1318;--border:#1e2630;--border-light:#2a3340;
+            --text-primary:#e8ecf1;--text-secondary:#8899aa;--text-muted:#556677;
+            --accent:#c9a84c;--accent-glow:rgba(201,168,76,0.15);
+            --green:#22c55e;--green-bg:rgba(34,197,94,0.1);--green-border:rgba(34,197,94,0.25);
+            --red:#ef4444;--red-bg:rgba(239,68,68,0.1);--red-border:rgba(239,68,68,0.25);
+            --orange:#f59e0b;--orange-bg:rgba(245,158,11,0.1);--orange-border:rgba(245,158,11,0.25);
+            --blue:#3b82f6;--blue-bg:rgba(59,130,246,0.1);--blue-border:rgba(59,130,246,0.25);
+            --purple:#a855f7;--purple-bg:rgba(168,85,247,0.1);--purple-border:rgba(168,85,247,0.25);
+            --cyan:#06b6d4;
+            --font-body:'DM Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
+            --radius:6px;--sidebar-w:240px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);font-size:13px;line-height:1.5;overflow-x:hidden;}
+        ::-webkit-scrollbar{width:5px;height:5px;}
+        ::-webkit-scrollbar-track{background:var(--bg-primary);}
+        ::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px;}
+        .app{display:flex;min-height:100vh;}
+
+        /* === SIDEBAR === */
+        .sidebar{width:var(--sidebar-w);background:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s cubic-bezier(0.4,0,0.2,1);}
+        .sidebar.collapsed{transform:translateX(-100%);}
+        .sidebar__close{position:absolute;top:16px;right:12px;background:none;border:none;color:var(--text-muted);cursor:pointer;padding:4px;border-radius:var(--radius);transition:all .15s;z-index:5;}
+        .sidebar__close:hover{color:var(--text-primary);background:var(--bg-card);}
+        .sidebar__close svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;}
+        .sidebar__logo{padding:20px;padding-right:36px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+        .sidebar__logo-icon{width:32px;height:32px;background:var(--accent);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#000;}
+        .sidebar__logo-text{font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.2;}
+        .sidebar__logo-text span{display:block;font-size:10px;font-weight:400;color:var(--text-secondary);letter-spacing:0.5px;}
+        .sidebar__nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
+        .sidebar__link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);color:var(--text-secondary);font-size:12.5px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid transparent;background:none;width:100%;text-align:left;font-family:var(--font-body);}
+        .sidebar__link:hover{background:var(--bg-card);color:var(--text-primary);}
+        .sidebar__link.active{background:var(--accent-glow);color:var(--accent);border-color:rgba(201,168,76,0.15);}
+        .sidebar__link svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;flex-shrink:0;}
+        .sidebar__link-badge{margin-left:auto;font-size:10px;font-weight:600;background:var(--red);color:#fff;padding:1px 6px;border-radius:10px;}
+        .sidebar__section{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding:16px 12px 6px;margin-top:4px;}
+        .sidebar__footer{padding:12px;border-top:1px solid var(--border);}
+        .sidebar__user{display:flex;align-items:center;gap:8px;padding:8px;}
+        .sidebar__avatar{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#000;}
+        .sidebar__user-info{font-size:11px;line-height:1.3;}
+        .sidebar__user-info span{display:block;color:var(--text-muted);font-size:10px;}
+
+        /* === MAIN === */
+        .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;transition:margin-left .3s cubic-bezier(0.4,0,0.2,1);}
+        .main.expanded{margin-left:0;}
+        .main__header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg-secondary);position:sticky;top:0;z-index:50;}
+        .main__header-left{display:flex;align-items:center;gap:12px;}
+        .hamburger{background:none;border:1px solid var(--border);border-radius:var(--radius);padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;transition:all .15s;}
+        .hamburger:hover{border-color:var(--accent);background:var(--accent-glow);}
+        .hamburger span{display:block;width:16px;height:1.5px;background:var(--text-secondary);border-radius:1px;transition:all .15s;}
+        .hamburger:hover span{background:var(--accent);}
+        .main__title{font-size:18px;font-weight:600;}
+        .main__title span{font-weight:300;color:var(--text-secondary);font-size:13px;margin-left:8px;}
+        .main__date{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);background:var(--bg-card);padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border);}
+        .main__content{padding:20px 24px;flex:1;overflow-y:auto;}
+        .tab-content{display:none;}
+        .tab-content.active{display:block;animation:fadeIn .3s ease;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+        /* === KPI === */
+        .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
+        .kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:all .2s;}
+        .kpi:hover{border-color:var(--border-light);background:var(--bg-card-hover);}
+        .kpi__label{font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:6px;}
+        .kpi__value{font-size:26px;font-weight:700;line-height:1;margin-bottom:4px;}
+        .kpi__sub{font-size:11px;color:var(--text-secondary);}
+        .kpi--green .kpi__value{color:var(--green);}
+        .kpi--red .kpi__value{color:var(--red);}
+        .kpi--orange .kpi__value{color:var(--orange);}
+        .kpi--blue .kpi__value{color:var(--blue);}
+        .kpi--accent .kpi__value{color:var(--accent);}
+
+        /* === FILTERS === */
+        .filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+        .filter-btn{font-family:var(--font-body);font-size:11px;font-weight:500;padding:6px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all .15s;}
+        .filter-btn:hover{border-color:var(--border-light);color:var(--text-primary);}
+        .filter-btn.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+        .filter-search{font-family:var(--font-body);font-size:12px;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);outline:none;width:200px;transition:border-color .2s;}
+        .filter-search:focus{border-color:var(--accent);}
+        .filter-search::placeholder{color:var(--text-muted);}
+        .filter-select{font-family:var(--font-body);font-size:11px;padding:6px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;outline:none;-webkit-appearance:none;}
+
+        /* === TABLES === */
+        .table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+        .table-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+        .table-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;}
+        .table-title .count{font-size:10px;font-weight:600;background:var(--border-light);color:var(--text-secondary);padding:2px 7px;border-radius:10px;}
+        .table-actions{display:flex;gap:6px;}
+        .table-action-btn{font-family:var(--font-body);font-size:10px;font-weight:500;padding:4px 10px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;transition:all .15s;}
+        .table-action-btn:hover{border-color:var(--accent);color:var(--accent);}
+        .table-action-btn--primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;}
+        .table-action-btn--primary:hover{background:#d4b35a;border-color:#d4b35a;color:#000;}
+        table{width:100%;border-collapse:collapse;}
+        thead{background:var(--bg-secondary);}
+        th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none;transition:color .15s;}
+        th:hover{color:var(--text-secondary);}
+        th.sorted{color:var(--accent);}
+        td{font-size:12px;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-secondary);white-space:nowrap;}
+        tr:last-child td{border-bottom:none;}
+        tr:hover td{background:rgba(255,255,255,0.015);color:var(--text-primary);}
+        td.mono{font-family:var(--font-mono);font-size:11px;}
+        td.primary{color:var(--text-primary);font-weight:500;}
+
+        /* === PILLS === */
+        .pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;display:inline-block;letter-spacing:0.3px;}
+        .pill--green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+        .pill--red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+        .pill--orange{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-border);}
+        .pill--blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+        .pill--purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border);}
+        .pill--gray{background:rgba(100,116,139,0.1);color:#94a3b8;border:1px solid rgba(100,116,139,0.25);}
+        .pill--accent{background:var(--accent-glow);color:var(--accent);border:1px solid rgba(201,168,76,0.25);}
+
+        /* === GRIDS === */
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        .grid-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;}
+
+        /* === CHARTS === */
+        .chart-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
+        .chart-title{font-size:12px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+        .chart-title .dot{width:8px;height:8px;border-radius:50%;}
+        .bar-chart{display:flex;align-items:flex-end;gap:6px;height:140px;padding-top:8px;}
+        .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+        .bar{width:100%;border-radius:3px 3px 0 0;transition:all .3s;min-height:2px;cursor:pointer;}
+        .bar:hover{opacity:0.8;}
+        .bar-label{font-size:9px;color:var(--text-muted);font-weight:500;text-align:center;}
+        .bar-val{font-size:9px;color:var(--text-secondary);font-family:var(--font-mono);}
+        .donut-legend{display:flex;flex-direction:column;gap:6px;}
+        .donut-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);}
+        .donut-legend-item .swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+        .donut-legend-item .val{margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);}
+
+        /* === SCHEDULE === */
+        .trip-view{display:none;}.trip-view.active{display:block;}
+        .schedule{position:relative;max-height:600px;overflow-y:auto;}
+        .schedule__row{display:flex;border-bottom:1px solid var(--border);min-height:48px;position:relative;}
+        .schedule__row:last-child{border-bottom:none;}
+        .schedule__row--now{background:rgba(201,168,76,0.03);}
+        .schedule__hour{width:60px;flex-shrink:0;padding:8px 12px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);border-right:1px solid var(--border);display:flex;align-items:flex-start;justify-content:flex-end;}
+        .schedule__row--now .schedule__hour{color:var(--accent);font-weight:600;}
+        .schedule__lane{flex:1;padding:4px 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;}
+        .schedule__block{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:4px;font-size:11px;font-weight:500;color:var(--text-primary);border-left:3px solid;cursor:pointer;transition:all .15s;}
+        .schedule__block:hover{filter:brightness(1.2);transform:translateY(-1px);}
+        .schedule__block--completed{background:rgba(34,197,94,0.08);border-left-color:var(--green);}
+        .schedule__block--inprogress{background:rgba(245,158,11,0.1);border-left-color:var(--orange);animation:pulseGlow 2s infinite;}
+        .schedule__block--confirmed{background:rgba(59,130,246,0.08);border-left-color:var(--blue);}
+        .schedule__block--new{background:rgba(168,85,247,0.08);border-left-color:var(--purple);}
+        @keyframes pulseGlow{0%,100%{box-shadow:none;}50%{box-shadow:0 0 8px rgba(245,158,11,0.15);}}
+        .schedule__block-conf{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
+        .schedule__block-info{display:flex;flex-direction:column;gap:1px;min-width:0;}
+        .schedule__block-passenger{font-weight:600;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .schedule__block-detail{font-size:9px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .schedule__block-driver{font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,0.05);color:var(--text-muted);flex-shrink:0;margin-left:auto;}
+        .schedule__block-driver--unassigned{background:var(--red-bg);color:var(--red);font-weight:600;}
+        .schedule__now-line{position:absolute;left:60px;right:0;height:2px;background:var(--accent);z-index:5;}
+        .schedule__now-dot{position:absolute;left:56px;width:10px;height:10px;border-radius:50%;background:var(--accent);z-index:6;transform:translateY(-4px);}
+
+        /* === PAGINATION === */
+        .pagination{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--border);}
+        .pagination__info{font-size:11px;color:var(--text-muted);}
+        .pagination__btns{display:flex;gap:4px;}
+        .pagination__btn{font-family:var(--font-body);font-size:11px;padding:4px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all .15s;}
+        .pagination__btn:hover{border-color:var(--border-light);color:var(--text-primary);}
+        .pagination__btn.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+        .pagination__btn:disabled{opacity:.3;cursor:default;}
+
+        /* === ROW ACTIONS === */
+        .row-actions{display:flex;gap:4px;}
+        .row-action{font-family:var(--font-body);font-size:9px;font-weight:600;padding:3px 7px;border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;transition:all .15s;white-space:nowrap;}
+        .row-action:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+        .row-action--status{border-color:var(--green-border);color:var(--green);}
+        .row-action--status:hover{background:var(--green-bg);}
+
+        /* === MODAL === */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+        .modal-overlay.show{display:flex;}
+        .modal{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;width:400px;max-width:90vw;max-height:80vh;overflow-y:auto;}
+        .modal__header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+        .modal__title{font-size:14px;font-weight:600;}
+        .modal__close{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:4px;}
+        .modal__close:hover{color:var(--text-primary);}
+        .modal__body{padding:20px;}
+        .modal__field{margin-bottom:14px;}
+        .modal__field label{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:4px;}
+        .modal__field select,.modal__field input,.modal__field textarea{width:100%;font-family:var(--font-body);font-size:12px;padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);outline:none;}
+        .modal__field select:focus,.modal__field input:focus,.modal__field textarea:focus{border-color:var(--accent);}
+        .modal__field textarea{resize:vertical;min-height:60px;}
+        .modal__actions{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+        .modal__btn{font-family:var(--font-body);font-size:12px;font-weight:600;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;}
+        .modal__btn--cancel{background:var(--bg-secondary);color:var(--text-secondary);border:1px solid var(--border);}
+        .modal__btn--cancel:hover{color:var(--text-primary);}
+        .modal__btn--save{background:var(--accent);color:#000;}
+        .modal__btn--save:hover{background:#d4b35a;}
+
+        /* WEEKLY GRID */
+        .week-grid{display:grid;grid-template-columns:50px repeat(7,1fr);min-width:700px;}
+        .week-grid__header{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);padding:10px 6px;text-align:center;border-bottom:1px solid var(--border);background:var(--bg-secondary);}
+        .week-grid__header--today{color:var(--accent);background:var(--accent-glow);}
+        .week-grid__hour{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);padding:6px 4px;text-align:right;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:48px;display:flex;align-items:flex-start;justify-content:flex-end;}
+        .week-grid__cell{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:2px;min-height:48px;position:relative;}
+        .week-grid__cell:last-child{border-right:none;}
+        .week-grid__cell--today{background:rgba(201,168,76,0.02);}
+
+        /* CALENDAR TRIP BLOCKS (shared daily+weekly) */
+        .cal-block{
+            padding:5px 8px;border-radius:4px;margin-bottom:2px;
+            font-size:10px;font-weight:500;color:var(--text-primary);
+            border-left:3px solid;cursor:pointer;transition:all .15s;
+            overflow:hidden;
+        }
+        .cal-block:hover{filter:brightness(1.15);transform:translateY(-1px);}
+        .cal-block--completed{background:rgba(34,197,94,0.08);border-left-color:var(--green);}
+        .cal-block--inprogress{background:rgba(245,158,11,0.1);border-left-color:var(--orange);}
+        .cal-block--confirmed{background:rgba(59,130,246,0.08);border-left-color:var(--blue);}
+        .cal-block--new{background:rgba(168,85,247,0.08);border-left-color:var(--purple);}
+        .cal-block--cancelled{background:rgba(239,68,68,0.05);border-left-color:var(--red);opacity:0.5;}
+        .cal-block__top{display:flex;align-items:center;gap:6px;justify-content:space-between;}
+        .cal-block__conf{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
+        .cal-block__name{font-weight:600;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .cal-block__time{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
+        .cal-block__route{font-size:9px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .cal-block__driver-tag{font-size:8px;padding:1px 4px;border-radius:2px;background:rgba(255,255,255,0.05);color:var(--text-muted);}
+        .cal-block__driver-tag--unassigned{background:var(--red-bg);color:var(--red);font-weight:600;}
+
+        /* INLINE EXPANDED DETAIL */
+        .cal-block__detail{
+            display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);
+            animation:fadeIn .2s ease;
+        }
+        .cal-block.expanded .cal-block__detail{display:block;}
+        .cal-block.expanded{z-index:10;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+        .cal-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+        .cal-detail-item{font-size:10px;}
+        .cal-detail-item label{display:block;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:2px;}
+        .cal-detail-item span{color:var(--text-primary);}
+        .cal-detail-edit{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+        .cal-block.editing .cal-detail-edit{display:block;}
+        .cal-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+        .cal-edit-field{margin-bottom:6px;}
+        .cal-edit-field label{display:block;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:2px;}
+        .cal-edit-field input,.cal-edit-field select,.cal-edit-field textarea{width:100%;font-family:var(--font-body);font-size:11px;padding:4px 6px;border-radius:3px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);outline:none;}
+        .cal-edit-field textarea{resize:none;height:40px;}
+        .cal-edit-field input:focus,.cal-edit-field select:focus{border-color:var(--accent);}
+        .cal-edit-actions{display:flex;gap:6px;margin-top:8px;justify-content:flex-end;}
+        .cal-edit-btn{font-family:var(--font-body);font-size:10px;font-weight:600;padding:4px 12px;border-radius:3px;border:none;cursor:pointer;transition:all .15s;}
+        .cal-edit-btn--save{background:var(--accent);color:#000;}
+        .cal-edit-btn--save:hover{background:#d4b35a;}
+        .cal-edit-btn--cancel-trip{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+        .cal-edit-btn--cancel-trip:hover{background:var(--red);color:#fff;}
+        .cal-edit-btn--close{background:var(--bg-secondary);color:var(--text-secondary);border:1px solid var(--border);}
+
+        /* MONTHLY GRID */
+        .month-grid{display:grid;grid-template-columns:repeat(7,1fr);min-width:600px;}
+        .month-grid__header{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);padding:10px 6px;text-align:center;border-bottom:1px solid var(--border);background:var(--bg-secondary);}
+        .month-grid__day{border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:90px;padding:4px;position:relative;cursor:pointer;transition:background .15s;}
+        .month-grid__day:nth-child(7n){border-right:none;}
+        .month-grid__day:hover{background:var(--bg-card-hover);}
+        .month-grid__day--today{background:rgba(201,168,76,0.03);}
+        .month-grid__day--other{opacity:0.3;}
+        .month-grid__daynum{font-size:11px;font-weight:600;color:var(--text-secondary);padding:2px 4px;margin-bottom:2px;}
+        .month-grid__day--today .month-grid__daynum{color:var(--accent);background:var(--accent-glow);border-radius:3px;display:inline-block;}
+        .month-grid__trip{font-size:9px;padding:2px 4px;border-radius:2px;margin-bottom:1px;border-left:2px solid;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;}
+        .month-grid__trip:hover{filter:brightness(1.2);}
+        .month-grid__more{font-size:9px;color:var(--accent);font-weight:600;padding:2px 4px;cursor:pointer;}
+
+        /* WORKLOAD BARS */
+        .workload-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+        .workload-row:last-child{margin-bottom:0;}
+        .workload-name{width:80px;font-size:12px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+        .workload-bar-wrap{flex:1;height:28px;background:var(--bg-secondary);border-radius:4px;position:relative;overflow:hidden;}
+        .workload-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:600;color:#000;transition:width .4s ease;min-width:0;}
+        .workload-stats{width:140px;flex-shrink:0;display:flex;gap:12px;font-size:11px;color:var(--text-secondary);}
+        .workload-stats span{color:var(--text-primary);font-weight:600;}
+        .workload-status{font-size:10px;padding:2px 6px;border-radius:3px;flex-shrink:0;width:70px;text-align:center;}
+
+        /* TOGGLE SWITCH */
+        .toggle{position:relative;width:36px;height:20px;cursor:pointer;display:inline-block;}
+        .toggle input{display:none;}
+        .toggle__track{position:absolute;inset:0;background:var(--border-light);border-radius:10px;transition:background .2s;}
+        .toggle input:checked+.toggle__track{background:var(--green);}
+        .toggle__thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,0.3);}
+        .toggle input:checked~.toggle__thumb{transform:translateX(16px);}
+        .toggle__label{font-size:9px;margin-left:4px;color:var(--text-muted);vertical-align:middle;}
+
+        /* INLINE EDIT INPUT */
+        .inline-input{font-family:var(--font-mono);font-size:11px;width:75px;padding:3px 6px;border-radius:3px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);outline:none;text-align:right;transition:border-color .15s;}
+        .inline-input:focus{border-color:var(--accent);}
+        .inline-input:hover{border-color:var(--border-light);}
+
+        /* UPDATE BTN IN TABLE */
+        .row-action--update{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700;}
+        .row-action--update:hover{background:#d4b35a;border-color:#d4b35a;color:#000;}
+
+        /* === RESPONSIVE === */
+        @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr);}.grid-2,.grid-3{grid-template-columns:1fr;}}
+        @media(max-width:768px){
+            .sidebar{transform:translateX(-100%);}
+            .sidebar.open{transform:translateX(0);}
+            .main{margin-left:0;}
+            .schedule__block{font-size:10px;padding:4px 6px;gap:4px;}
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar__close" id="sidebarClose" aria-label="Close menu">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="sidebar__logo">
+            <div class="sidebar__logo-icon">W</div>
+            <div class="sidebar__logo-text">WILLIAMS VIP<span>Admin Dashboard</span></div>
+        </div>
+        <nav class="sidebar__nav">
+            <div class="sidebar__section">Dispatch</div>
+            <button class="sidebar__link active" data-tab="overview">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview
+                <span class="sidebar__link-badge">3</span>
+            </button>
+            <button class="sidebar__link" data-tab="trips">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Trips
+            </button>
+            <button class="sidebar__link" data-tab="drivers">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Drivers
+            </button>
+            <button class="sidebar__link" data-tab="fleet">
+                <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.8 1 12.8 1 14v3c0 .6.4 1 1 1h1"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>Fleet
+            </button>
+            <div class="sidebar__section">Operations</div>
+            <button class="sidebar__link" data-tab="alerts">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Alerts / Tasks
+                <span class="sidebar__link-badge" id="sidebarAlertBadge">5</span>
+            </button>
+            <button class="sidebar__link" data-tab="financial">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Financial
+            </button>
+            <button class="sidebar__link" data-tab="payroll">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Payroll
+            </button>
+        </nav>
+        <div class="sidebar__footer">
+            <div class="sidebar__user">
+                <div class="sidebar__avatar">SW</div>
+                <div class="sidebar__user-info">Sharnia Williams<span>Owner / Admin</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN ==================== -->
+    <main class="main">
+        <div class="main__header">
+            <div class="main__header-left">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="main__title" id="pageTitle">Dispatch Overview <span>Today's operations at a glance</span></div>
+            </div>
+            <div class="main__date" id="todayDate"></div>
+        </div>
+        <div class="main__content">
+
+<!-- ========================================================
+     TAB A — OVERVIEW
+     ======================================================== -->
+<div class="tab-content active" id="tab-overview">
+    <div class="kpi-grid">
+        <div class="kpi kpi--accent"><div class="kpi__label">Trips Today</div><div class="kpi__value" id="kpiTripsToday">0</div><div class="kpi__sub">scheduled pickups</div></div>
+        <div class="kpi kpi--blue"><div class="kpi__label">Next 24 Hours</div><div class="kpi__value" id="kpiNext24">0</div><div class="kpi__sub">upcoming trips</div></div>
+        <div class="kpi kpi--red"><div class="kpi__label">Unassigned</div><div class="kpi__value" id="kpiUnassigned">0</div><div class="kpi__sub">need driver</div></div>
+        <div class="kpi kpi--green"><div class="kpi__label">Drivers On Duty</div><div class="kpi__value" id="kpiOnDuty">0</div><div class="kpi__sub" id="kpiOnDutySub"></div></div>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:24px;">
+        <div class="kpi kpi--orange"><div class="kpi__label">In Progress</div><div class="kpi__value" id="kpiInProgress">0</div><div class="kpi__sub">En Route + Picked Up</div></div>
+        <div class="kpi kpi--red"><div class="kpi__label">Late Pickups</div><div class="kpi__value" id="kpiLate">0</div><div class="kpi__sub">past pickup, not en route</div></div>
+        <div class="kpi"><div class="kpi__label">Cancellations</div><div class="kpi__value" id="kpiCancelled">0</div><div class="kpi__sub">today</div></div>
+        <div class="kpi kpi--orange"><div class="kpi__label">Unpaid Trips</div><div class="kpi__value" id="kpiUnpaid">0</div><div class="kpi__sub" id="kpiUnpaidSub">$0 outstanding</div></div>
+    </div>
+
+    <!-- Upcoming Pickups -->
+    <div class="table-wrap">
+        <div class="table-header">
+            <div class="table-title">Upcoming Pickups <span class="count" id="ovPickupCount">0</span></div>
+            <button class="table-action-btn" onclick="exportCSV('pickups')">⬇ Export CSV</button>
+        </div>
+        <div style="padding:8px 16px 4px;">
+            <div class="filter-bar">
+                <button class="filter-btn" data-range="2">2h</button>
+                <button class="filter-btn" data-range="6">6h</button>
+                <button class="filter-btn active" data-range="24">24h</button>
+                <button class="filter-btn" data-range="168">7d</button>
+                <input class="filter-search" placeholder="Search confirmation, passenger..." id="ovSearch">
+                <select class="filter-select" id="ovServiceFilter">
+                    <option value="">All Services</option>
+                    <option value="Airport Transfer">Airport</option>
+                    <option value="Hotel/Resort">Hotel/Resort</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Event">Event</option>
+                </select>
+            </div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table><thead><tr>
+                <th>Conf #</th><th>Pickup Time</th><th>Pickup Location</th><th>Passenger</th><th>Service</th><th>Driver</th><th>Vehicle</th><th>Status</th><th>Payment</th>
+            </tr></thead><tbody id="ovPickupsTable"></tbody></table>
+        </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="grid-3">
+        <div class="table-wrap"><div class="table-header"><div class="table-title">Unassigned Trips <span class="count" id="ovUnassignedCount">0</span></div></div>
+            <table><thead><tr><th>Conf #</th><th>Pickup</th><th>Passenger</th><th>Service</th></tr></thead><tbody id="ovUnassignedTable"></tbody></table></div>
+        <div class="table-wrap"><div class="table-header"><div class="table-title">Open Alerts <span class="count" id="ovAlertCount">0</span></div></div>
+            <table><thead><tr><th>Priority</th><th>Type</th><th>Related</th></tr></thead><tbody id="ovAlertsTable"></tbody></table></div>
+        <div class="chart-wrap">
+            <div class="chart-title"><span class="dot" style="background:var(--accent)"></span> Trip Status</div>
+            <canvas id="donutChart" width="140" height="140" style="display:block;margin:0 auto 12px;"></canvas>
+            <div class="donut-legend" id="donutLegend"></div>
+        </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="table-wrap" style="margin-top:4px;">
+        <div class="table-header">
+            <div class="table-title"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:4px;"></span> Today's Schedule</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted)"><span style="width:8px;height:8px;border-radius:2px;background:var(--green);display:inline-block"></span>Done</span>
+                <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted)"><span style="width:8px;height:8px;border-radius:2px;background:var(--orange);display:inline-block"></span>Active</span>
+                <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted)"><span style="width:8px;height:8px;border-radius:2px;background:var(--blue);display:inline-block"></span>Confirmed</span>
+                <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted)"><span style="width:8px;height:8px;border-radius:2px;background:var(--purple);display:inline-block"></span>New</span>
+            </div>
+        </div>
+        <div class="schedule" id="dailySchedule"></div>
+    </div>
+</div>
+
+<!-- ========================================================
+     TAB B — TRIPS
+     ======================================================== -->
+<div class="tab-content" id="tab-trips">
+    <!-- Top bar: View toggle + Filters + Actions -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:0;">
+            <button class="filter-btn trip-view-btn active" data-view="daily" style="border-radius:var(--radius) 0 0 var(--radius);">Daily</button>
+            <button class="filter-btn trip-view-btn" data-view="weekly" style="border-radius:0;border-left:none;">Weekly</button>
+            <button class="filter-btn trip-view-btn" data-view="monthly" style="border-radius:0;border-left:none;">Monthly</button>
+            <button class="filter-btn trip-view-btn" data-view="table" style="border-radius:0 var(--radius) var(--radius) 0;border-left:none;">Table</button>
+        </div>
+        <div class="filter-bar" style="margin-bottom:0;flex:1;justify-content:center;">
+            <input class="filter-search" placeholder="Search trips..." id="tripSearch" style="width:180px;">
+            <select class="filter-select" id="tripStatusFilter">
+                <option value="">All Status</option><option value="New">New</option><option value="Confirmed">Confirmed</option><option value="En Route">En Route</option><option value="Picked Up">Picked Up</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option><option value="No-show">No-show</option>
+            </select>
+            <select class="filter-select" id="tripServiceFilter">
+                <option value="">All Services</option><option value="Airport Transfer">Airport</option><option value="Hotel/Resort">Hotel/Resort</option><option value="Corporate">Corporate</option><option value="Event">Event</option>
+            </select>
+            <select class="filter-select" id="tripDriverFilter"><option value="">All Drivers</option></select>
+            <select class="filter-select" id="tripPaymentFilter">
+                <option value="">All Payments</option><option value="Paid">Paid</option><option value="Deposit Paid">Deposit Paid</option><option value="Unpaid">Unpaid</option>
+            </select>
+            <button class="filter-btn" id="tripUnassignedOnly">Unassigned</button>
+        </div>
+        <div class="table-actions">
+            <button class="table-action-btn" onclick="exportCSV('trips')">⬇ CSV</button>
+            <button class="table-action-btn table-action-btn--primary" onclick="openNewTripModal()">+ New Trip</button>
+        </div>
+    </div>
+
+    <!-- Date Navigation (for calendar views) -->
+    <div id="tripDateNav" style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;">
+        <button class="filter-btn" onclick="navDate(-1)" style="padding:6px 10px;">‹</button>
+        <span id="tripDateLabel" style="font-size:14px;font-weight:600;min-width:200px;text-align:center;"></span>
+        <button class="filter-btn" onclick="navDate(1)" style="padding:6px 10px;">›</button>
+        <button class="filter-btn" onclick="navDateToday()" style="margin-left:8px;">Today</button>
+    </div>
+
+    <!-- DAILY CALENDAR VIEW -->
+    <div id="tripViewDaily" class="trip-view active">
+        <div class="table-wrap"><div class="schedule" id="tripDailySchedule" style="max-height:600px;"></div></div>
+    </div>
+
+    <!-- WEEKLY CALENDAR VIEW -->
+    <div id="tripViewWeekly" class="trip-view" style="display:none;">
+        <div class="table-wrap" style="overflow-x:auto;">
+            <div class="week-grid" id="tripWeekGrid"></div>
+        </div>
+    </div>
+
+    <!-- MONTHLY CALENDAR VIEW -->
+    <div id="tripViewMonthly" class="trip-view" style="display:none;">
+        <div class="table-wrap" style="overflow-x:auto;">
+            <div class="month-grid" id="tripMonthGrid"></div>
+        </div>
+    </div>
+
+    <!-- TABLE VIEW -->
+    <div id="tripViewTable" class="trip-view" style="display:none;">
+        <div class="table-wrap">
+            <div class="table-header"><div class="table-title">All Trips <span class="count" id="tripCount">0</span></div></div>
+            <div style="overflow-x:auto;">
+                <table><thead><tr>
+                    <th data-sort="conf">Conf #</th><th data-sort="status">Status</th><th data-sort="pickup_dt">Pickup</th><th>Pickup Loc</th><th>Dropoff</th><th data-sort="service">Service</th><th>Passenger</th><th>Client</th><th data-sort="driver">Driver</th><th>Vehicle</th><th data-sort="total">Total</th><th data-sort="payment">Payment</th><th>Notes</th><th>Actions</th>
+                </tr></thead><tbody id="tripsTableBody"></tbody></table>
+            </div>
+            <div class="pagination" id="tripsPagination"></div>
+        </div>
+    </div>
+
+    <!-- Driver Workload Widget -->
+    <div class="table-wrap" style="margin-top:16px;">
+        <div class="table-header">
+            <div class="table-title"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:4px;"></span> Driver Workload</div>
+            <div style="display:flex;gap:4px;">
+                <button class="filter-btn workload-range active" data-wl="today">Today</button>
+                <button class="filter-btn workload-range" data-wl="week">This Week</button>
+            </div>
+        </div>
+        <div id="driverWorkloadWidget" style="padding:16px;"></div>
+    </div>
+</div>
+
+<!-- ========================================================
+     TABS C-G — PLACEHOLDER
+     ======================================================== -->
+<div class="tab-content" id="tab-drivers">
+    <!-- Driver KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="kpi kpi--green"><div class="kpi__label">Available Now</div><div class="kpi__value" id="drvAvail">0</div><div class="kpi__sub">ready for dispatch</div></div>
+        <div class="kpi kpi--orange"><div class="kpi__label">On Trip</div><div class="kpi__value" id="drvOnTrip">0</div><div class="kpi__sub">currently driving</div></div>
+        <div class="kpi"><div class="kpi__label">Off Duty</div><div class="kpi__value" id="drvOff">0</div><div class="kpi__sub">not scheduled</div></div>
+        <div class="kpi kpi--accent"><div class="kpi__label">Total Trips Today</div><div class="kpi__value" id="drvTripsToday">0</div><div class="kpi__sub">across all drivers</div></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar" style="margin-bottom:16px;">
+        <select class="filter-select" id="drvStatusFilter">
+            <option value="">All Status</option>
+            <option value="Available">Available</option>
+            <option value="On Trip">On Trip</option>
+            <option value="Off Duty">Off Duty</option>
+        </select>
+        <button class="filter-btn" id="drvHasTrips">Has Upcoming Trip</button>
+    </div>
+
+    <!-- Drivers Table -->
+    <div class="table-wrap">
+        <div class="table-header">
+            <div class="table-title">Drivers <span class="count" id="drvCount">0</span></div>
+            <button class="table-action-btn table-action-btn--primary" onclick="openModal('addDriverModal')">+ Add Driver</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr>
+                    <th>Driver</th><th>Phone</th><th>Status</th><th>Current / Next Trip</th><th>Trips Today</th><th>This Week</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="driversTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Driver Schedule Panel -->
+    <div class="table-wrap" id="driverSchedulePanel" style="display:none;">
+        <div class="table-header">
+            <div class="table-title" id="driverScheduleTitle">Driver Schedule</div>
+            <button class="table-action-btn" onclick="document.getElementById('driverSchedulePanel').style.display='none'">✕ Close</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr><th>Conf #</th><th>Time</th><th>Pickup</th><th>Dropoff</th><th>Passenger</th><th>Status</th></tr></thead>
+                <tbody id="driverScheduleBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <!-- Driver Trips Chart -->
+    <div class="chart-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="chart-title" style="margin-bottom:0;"><span class="dot" style="background:var(--accent)"></span> Trips Per Driver</div>
+            <div style="display:flex;gap:0;">
+                <button class="filter-btn drv-chart-range active" data-dr="today" style="border-radius:var(--radius) 0 0 var(--radius);padding:4px 12px;font-size:10px;">Today</button>
+                <button class="filter-btn drv-chart-range" data-dr="week" style="border-radius:0 var(--radius) var(--radius) 0;border-left:none;padding:4px 12px;font-size:10px;">This Week</button>
+            </div>
+        </div>
+        <div id="drvBarGraph"></div>
+    </div>
+
+    <!-- ON-CALL / EXTERNAL DRIVERS -->
+    <div class="table-wrap" style="margin-top:20px;">
+        <div class="table-header">
+            <div class="table-title"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:6px;"></span> On-Call / External Drivers <span class="count" id="onCallCount">0</span></div>
+            <button class="table-action-btn table-action-btn--primary" onclick="openModal('addOnCallModal')">+ Add Contact</button>
+        </div>
+        <div style="padding:8px 16px 4px;">
+            <div class="filter-bar">
+                <input class="filter-search" placeholder="Search name, company..." id="onCallSearch" style="width:200px;">
+                <select class="filter-select" id="onCallVehicleFilter">
+                    <option value="">All Vehicle Types</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Van">Van</option>
+                    <option value="Multiple">Multiple</option>
+                </select>
+            </div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr>
+                    <th>Contact Name</th><th>Company</th><th>Phone</th><th>Vehicle Types</th><th>Notes</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="onCallTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="tab-content" id="tab-fleet">
+    <!-- Fleet KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="kpi kpi--green"><div class="kpi__label">Available</div><div class="kpi__value" id="fleetAvail">0</div><div class="kpi__sub">ready for dispatch</div></div>
+        <div class="kpi kpi--orange"><div class="kpi__label">In Service</div><div class="kpi__value" id="fleetInService">0</div><div class="kpi__sub">currently on trips</div></div>
+        <div class="kpi kpi--red"><div class="kpi__label">Maintenance</div><div class="kpi__value" id="fleetMaint">0</div><div class="kpi__sub">out for service</div></div>
+        <div class="kpi kpi--accent"><div class="kpi__label">Total Vehicles</div><div class="kpi__value" id="fleetTotal">0</div><div class="kpi__sub">in fleet</div></div>
+    </div>
+
+    <!-- Filters -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+            <select class="filter-select" id="fleetStatusFilter">
+                <option value="">All Status</option>
+                <option value="Available">Available</option>
+                <option value="In Service">In Service</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Hold">Hold</option>
+            </select>
+            <select class="filter-select" id="fleetClassFilter">
+                <option value="">All Classes</option>
+                <option value="SUV">SUV</option>
+                <option value="Van">Van</option>
+                <option value="Sedan">Sedan</option>
+            </select>
+            <button class="filter-btn" id="fleetMaintSoon">Maintenance Due Soon</button>
+            <button class="filter-btn" id="fleetNeedsCleaning">Needs Cleaning</button>
+        </div>
+        <button class="table-action-btn table-action-btn--primary" onclick="openModal('addVehicleModal')">+ Add Vehicle</button>
+    </div>
+
+    <!-- Fleet Table -->
+    <div class="table-wrap">
+        <div class="table-header">
+            <div class="table-title">Fleet <span class="count" id="fleetCount">0</span></div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr>
+                    <th>Vehicle</th><th>Plate</th><th>Make / Model</th><th>Year</th><th>Class</th><th>Status</th><th>Odometer</th><th>Next Service</th><th>Clean</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="fleetTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Maintenance Log Panel -->
+    <div class="table-wrap" id="maintLogPanel" style="display:none;">
+        <div class="table-header">
+            <div class="table-title" id="maintLogTitle">Maintenance Log</div>
+            <button class="table-action-btn" onclick="document.getElementById('maintLogPanel').style.display='none'">✕ Close</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Odometer</th><th>Cost</th></tr></thead>
+                <tbody id="maintLogBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid-2" style="margin-top:4px;">
+        <div class="chart-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <div class="chart-title" style="margin-bottom:0;"><span class="dot" style="background:var(--blue)"></span> Trips Per Vehicle</div>
+                <div style="display:flex;gap:0;">
+                    <button class="filter-btn fleet-chart-range active" data-fr="today" style="border-radius:var(--radius) 0 0 var(--radius);padding:4px 12px;font-size:10px;">Today</button>
+                    <button class="filter-btn fleet-chart-range" data-fr="week" style="border-radius:0 var(--radius) var(--radius) 0;border-left:none;padding:4px 12px;font-size:10px;">This Week</button>
+                </div>
+            </div>
+            <div id="fleetTripsChart"></div>
+        </div>
+        <div class="chart-wrap">
+            <div class="chart-title"><span class="dot" style="background:var(--accent)"></span> Fleet Status</div>
+            <canvas id="fleetDonutChart" width="140" height="140" style="display:block;margin:0 auto 12px;"></canvas>
+            <div class="donut-legend" id="fleetDonutLegend"></div>
+        </div>
+    </div>
+</div>
+<div class="tab-content" id="tab-alerts">
+    <!-- Alert KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="kpi kpi--red"><div class="kpi__label">High Priority</div><div class="kpi__value" id="alertHigh">0</div><div class="kpi__sub">need immediate attention</div></div>
+        <div class="kpi kpi--orange"><div class="kpi__label">Medium Priority</div><div class="kpi__value" id="alertMed">0</div><div class="kpi__sub">should address soon</div></div>
+        <div class="kpi"><div class="kpi__label">Low Priority</div><div class="kpi__value" id="alertLow">0</div><div class="kpi__sub">when you get a chance</div></div>
+        <div class="kpi kpi--green"><div class="kpi__label">Resolved Today</div><div class="kpi__value" id="alertResolved">0</div><div class="kpi__sub">cleared today</div></div>
+    </div>
+
+    <!-- Filters -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+            <select class="filter-select" id="alertPriorityFilter">
+                <option value="">All Priority</option>
+                <option value="High">High</option>
+                <option value="Med">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <select class="filter-select" id="alertTypeFilter">
+                <option value="">All Types</option>
+                <option value="Payment Issue">Payment Issue</option>
+                <option value="Maintenance Due">Maintenance Due</option>
+                <option value="Unassigned Trip">Unassigned Trip — Coming Soon</option>
+                <option value="Late Pickup Risk">Late Pickup — Coming Soon</option>
+                <option value="Driver Conflict">Driver Conflict — Coming Soon</option>
+                <option value="Vehicle Conflict">Vehicle Conflict — Coming Soon</option>
+                <option value="Missing Details">Missing Details — Coming Soon</option>
+                <option value="Compliance">Compliance — Coming Soon</option>
+            </select>
+            <select class="filter-select" id="alertStatusFilter">
+                <option value="">All Status</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+            <select class="filter-select" id="alertAssignFilter">
+                <option value="">All Assigned</option>
+            </select>
+        </div>
+        <button class="table-action-btn table-action-btn--primary" onclick="openModal('addAlertModal')">+ Create Task</button>
+    </div>
+
+    <!-- Alerts Table -->
+    <div class="table-wrap">
+        <div class="table-header">
+            <div class="table-title">Tasks & Alerts <span class="count" id="alertCount">0</span></div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead><tr>
+                    <th>Priority</th><th>Type</th><th>Related</th><th>Status</th><th>Assigned To</th><th>Created</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="alertsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid-2">
+        <div class="chart-wrap">
+            <div class="chart-title"><span class="dot" style="background:var(--red)"></span> Open Tasks by Type</div>
+            <div id="alertsByTypeChart"></div>
+        </div>
+        <div class="chart-wrap">
+            <div class="chart-title"><span class="dot" style="background:var(--accent)"></span> Open Tasks by Priority</div>
+            <canvas id="alertDonutChart" width="140" height="140" style="display:block;margin:0 auto 12px;"></canvas>
+            <div class="donut-legend" id="alertDonutLegend"></div>
+        </div>
+    </div>
+</div>
+<div class="tab-content" id="tab-financial"><div style="padding:60px;text-align:center;color:var(--text-muted);"><svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.2" fill="none" style="margin-bottom:12px;color:var(--accent);"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3 style="font-size:16px;color:var(--text-secondary);margin-bottom:4px;">Financial Tab</h3><p>Coming next...</p></div></div>
+<div class="tab-content" id="tab-payroll"><div style="padding:60px;text-align:center;color:var(--text-muted);"><svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.2" fill="none" style="margin-bottom:12px;color:var(--accent);"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><h3 style="font-size:16px;color:var(--text-secondary);margin-bottom:4px;">Payroll Tab</h3><p>Coming next...</p></div></div>
+
+        </div><!-- end main__content -->
+    </main>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Edit Trip Modal (Full) -->
+<div class="modal-overlay" id="editTripModal">
+    <div class="modal" style="width:520px;">
+        <div class="modal__header">
+            <div class="modal__title" id="editTripTitle">Edit Trip</div>
+            <button class="modal__close" onclick="closeModal('editTripModal')">×</button>
+        </div>
+        <div class="modal__body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Passenger Name</label><input id="editPassenger"></div>
+                <div class="modal__field"><label>Phone</label><input id="editPhone"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Service Type</label><select id="editService">
+                    <option>Airport Transfer</option><option>Hotel/Resort</option><option>Corporate</option><option>Event</option>
+                </select></div>
+                <div class="modal__field"><label>Client / Company</label><input id="editClient" placeholder="Direct, hotel name..."></div>
+            </div>
+            <div class="modal__field"><label>Pickup Date & Time</label><input type="datetime-local" id="editPickupDt"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Pickup Location</label><input id="editPickupLoc"></div>
+                <div class="modal__field"><label>Dropoff Location</label><input id="editDropoffLoc"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Assign Driver</label><select id="editTripDriver"></select></div>
+                <div class="modal__field"><label>Assign Vehicle</label><select id="editTripVehicle"></select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Trip Status</label><select id="editTripStatus">
+                    <option>New</option><option>Confirmed</option><option>Dispatched</option><option>En Route</option><option>Picked Up</option><option>Completed</option><option>Cancelled</option><option>No-show</option>
+                </select></div>
+                <div class="modal__field"><label>Payment Status</label><select id="editPayment">
+                    <option>Unpaid</option><option>Deposit Paid</option><option>Paid</option><option>Refunded</option><option>Chargeback</option>
+                </select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Total ($)</label><input type="number" id="editTotal"></div>
+                <div class="modal__field"><label>Flight Number</label><input id="editFlight" placeholder="e.g. AA2847"></div>
+            </div>
+            <div class="modal__field"><label>Special Instructions / Notes</label><textarea id="editTripNote" placeholder="Internal notes, special requests..."></textarea></div>
+        </div>
+        <div class="modal__actions" style="justify-content:space-between;">
+            <button class="modal__btn" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);" onclick="confirmCancelTrip()">Cancel Trip</button>
+            <div style="display:flex;gap:8px;">
+                <button class="modal__btn modal__btn--cancel" onclick="closeModal('editTripModal')">Close</button>
+                <button class="modal__btn modal__btn--save" onclick="saveTrip()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div class="modal-overlay" id="cancelConfirmModal">
+    <div class="modal" style="width:380px;">
+        <div class="modal__header"><div class="modal__title" style="color:var(--red);">Cancel Trip?</div><button class="modal__close" onclick="closeModal('cancelConfirmModal')">×</button></div>
+        <div class="modal__body">
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Are you sure you want to cancel <strong id="cancelTripConf" style="color:var(--text-primary)"></strong>?</p>
+            <p style="font-size:12px;color:var(--text-muted);">This will:</p>
+            <ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0 16px;list-style:disc;">
+                <li>Set trip status to <strong style="color:var(--red)">Cancelled</strong></li>
+                <li>Unassign the driver and vehicle</li>
+                <li>Update all dashboard data</li>
+            </ul>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('cancelConfirmModal')">Keep Trip</button>
+            <button class="modal__btn" style="background:var(--red);color:#fff;" onclick="executeCancelTrip()">Yes, Cancel Trip</button>
+        </div>
+    </div>
+</div>
+
+<!-- New Trip Modal -->
+<div class="modal-overlay" id="newTripModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title">New Trip</div><button class="modal__close" onclick="closeModal('newTripModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Passenger Name</label><input id="newPassenger" placeholder="Full name"></div>
+            <div class="modal__field"><label>Phone</label><input id="newPhone" placeholder="+1 649-000-0000"></div>
+            <div class="modal__field"><label>Service Type</label><select id="newService">
+                <option>Airport Transfer</option><option>Hotel/Resort</option><option>Corporate</option><option>Event</option>
+            </select></div>
+            <div class="modal__field"><label>Pickup Date & Time</label><input type="datetime-local" id="newPickupDt"></div>
+            <div class="modal__field"><label>Pickup Location</label><input id="newPickupLoc" placeholder="PLS Airport, Grace Bay..."></div>
+            <div class="modal__field"><label>Dropoff Location</label><input id="newDropoffLoc" placeholder="Hotel name, address..."></div>
+            <div class="modal__field"><label>Total ($)</label><input type="number" id="newTotal" placeholder="0"></div>
+            <div class="modal__field"><label>Special Instructions</label><textarea id="newNotes" placeholder="Flight number, meet & greet, etc."></textarea></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('newTripModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="createTrip()">Create Trip</button>
+        </div>
+    </div>
+</div>
+
+<!-- Create Task Modal -->
+<div class="modal-overlay" id="addAlertModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title">Create Task</div><button class="modal__close" onclick="closeModal('addAlertModal')">×</button></div>
+        <div class="modal__body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Priority</label><select id="newAlertPriority"><option>High</option><option>Med</option><option>Low</option></select></div>
+                <div class="modal__field"><label>Type</label><select id="newAlertType">
+                    <option>Payment Issue</option><option>Maintenance Due</option><option>Unassigned Trip — Coming Soon</option><option>Late Pickup Risk — Coming Soon</option><option>Driver Conflict — Coming Soon</option><option>Vehicle Conflict — Coming Soon</option><option>Missing Details — Coming Soon</option><option>Compliance — Coming Soon</option><option>Other</option>
+                </select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Related Trip / Vehicle / Driver</label><input id="newAlertRelated" placeholder="e.g. WV-1005 or Tahoe 01"></div>
+                <div class="modal__field"><label>Assign To</label><select id="newAlertAssign"><option value="">Unassigned</option></select></div>
+            </div>
+            <div class="modal__field"><label>Comment</label><textarea id="newAlertComment" placeholder="Details about this task..."></textarea></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('addAlertModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="createAlert()">Create Task</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Alert Modal -->
+<div class="modal-overlay" id="editAlertModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title" id="editAlertTitle">Edit Task</div><button class="modal__close" onclick="closeModal('editAlertModal')">×</button></div>
+        <div class="modal__body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Status</label><select id="editAlertStatus"><option>Open</option><option>In Progress</option><option>Resolved</option></select></div>
+                <div class="modal__field"><label>Assign To</label><select id="editAlertAssign"><option value="">Unassigned</option></select></div>
+            </div>
+            <div class="modal__field"><label>Comment</label><textarea id="editAlertComment" placeholder="Add a comment..."></textarea></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('editAlertModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="saveAlert()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Vehicle Modal -->
+<div class="modal-overlay" id="addVehicleModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title">Add Vehicle</div><button class="modal__close" onclick="closeModal('addVehicleModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Vehicle Name</label><input id="newVehName" placeholder="e.g. Black Tahoe 03"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Make / Model</label><input id="newVehMake" placeholder="Chevrolet Tahoe"></div>
+                <div class="modal__field"><label>Year</label><input type="number" id="newVehYear" placeholder="2024"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Class</label><select id="newVehClass"><option>SUV</option><option>Van</option><option>Sedan</option></select></div>
+                <div class="modal__field"><label>License Plate</label><input id="newVehPlate" placeholder="e.g. TCI-1234"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Location</label><input id="newVehLoc" placeholder="Main garage"></div>
+                <div class="modal__field"><label>Odometer</label><input type="number" id="newVehOdo" placeholder="0"></div>
+            </div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('addVehicleModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="addVehicle()">Add Vehicle</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Vehicle Modal -->
+<div class="modal-overlay" id="editVehicleModal">
+    <div class="modal" style="width:480px;">
+        <div class="modal__header"><div class="modal__title" id="editVehTitle">Edit Vehicle</div><button class="modal__close" onclick="closeModal('editVehicleModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Vehicle Name</label><input id="editVehName"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Make / Model</label><input id="editVehMake"></div>
+                <div class="modal__field"><label>Year</label><input type="number" id="editVehYear"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Class</label><select id="editVehClass"><option>SUV</option><option>Van</option><option>Sedan</option></select></div>
+                <div class="modal__field"><label>License Plate</label><input id="editVehPlate"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Status</label><select id="editVehStatus"><option>Available</option><option>In Service</option><option>Maintenance</option><option>Hold</option></select></div>
+                <div class="modal__field"><label>Location</label><input id="editVehLoc"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Odometer</label><input type="number" id="editVehOdo"></div>
+                <div class="modal__field"><label>Clean Status</label><select id="editVehClean"><option>Clean</option><option>Needs Cleaning</option></select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Next Service Date</label><input type="date" id="editVehServiceDate"></div>
+                <div class="modal__field"><label>Next Service Miles</label><input type="number" id="editVehServiceMiles"></div>
+            </div>
+        </div>
+        <div class="modal__actions" style="justify-content:space-between;">
+            <button class="modal__btn" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);" onclick="confirmDeleteVehicle()">Delete Vehicle</button>
+            <div style="display:flex;gap:8px;">
+                <button class="modal__btn modal__btn--cancel" onclick="closeModal('editVehicleModal')">Cancel</button>
+                <button class="modal__btn modal__btn--save" onclick="saveVehicle()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Vehicle Confirmation -->
+<div class="modal-overlay" id="deleteVehicleModal">
+    <div class="modal" style="width:380px;">
+        <div class="modal__header"><div class="modal__title" style="color:var(--red);">Delete Vehicle?</div><button class="modal__close" onclick="closeModal('deleteVehicleModal')">×</button></div>
+        <div class="modal__body">
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Are you sure you want to delete <strong id="deleteVehName" style="color:var(--text-primary)"></strong>?</p>
+            <p style="font-size:12px;color:var(--text-muted);">This will:</p>
+            <ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0 16px;list-style:disc;">
+                <li>Remove the vehicle from the fleet permanently</li>
+                <li>Unassign it from any upcoming trips</li>
+                <li>Delete all maintenance history for this vehicle</li>
+            </ul>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('deleteVehicleModal')">Keep Vehicle</button>
+            <button class="modal__btn" style="background:var(--red);color:#fff;" onclick="executeDeleteVehicle()">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- Log Maintenance Modal -->
+<div class="modal-overlay" id="logMaintModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title" id="logMaintTitle">Log Maintenance</div><button class="modal__close" onclick="closeModal('logMaintModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Type</label><select id="maintType"><option>Oil Change</option><option>Tire Rotation</option><option>Brake Service</option><option>AC Service</option><option>Full Service</option><option>Repair</option><option>Inspection</option><option>Other</option></select></div>
+            <div class="modal__field"><label>Description</label><textarea id="maintDesc" placeholder="What was done..."></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="modal__field"><label>Odometer at Service</label><input type="number" id="maintOdo"></div>
+                <div class="modal__field"><label>Cost ($)</label><input type="number" id="maintCost" placeholder="0"></div>
+            </div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('logMaintModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="saveMaintLog()">Log Maintenance</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add On-Call Driver Modal -->
+<div class="modal-overlay" id="addOnCallModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title">Add On-Call Contact</div><button class="modal__close" onclick="closeModal('addOnCallModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Contact Name</label><input id="newOcName" placeholder="Full name"></div>
+            <div class="modal__field"><label>Company</label><input id="newOcCompany" placeholder="Company name (or Independent)"></div>
+            <div class="modal__field"><label>Phone</label><input id="newOcPhone" placeholder="(649) 000-0000"></div>
+            <div class="modal__field"><label>Vehicle Types</label><select id="newOcVehicle"><option>Sedan</option><option>SUV</option><option>Van</option><option>Multiple</option></select></div>
+            <div class="modal__field"><label>Notes</label><textarea id="newOcNotes" placeholder="Availability, reliability, rates..."></textarea></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('addOnCallModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="addOnCallDriver()">Add Contact</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit On-Call Driver Modal -->
+<div class="modal-overlay" id="editOnCallModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title" id="editOcTitle">Edit Contact</div><button class="modal__close" onclick="closeModal('editOnCallModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Contact Name</label><input id="editOcName"></div>
+            <div class="modal__field"><label>Company</label><input id="editOcCompany"></div>
+            <div class="modal__field"><label>Phone</label><input id="editOcPhone"></div>
+            <div class="modal__field"><label>Vehicle Types</label><select id="editOcVehicle"><option>Sedan</option><option>SUV</option><option>Van</option><option>Multiple</option></select></div>
+            <div class="modal__field"><label>Notes</label><textarea id="editOcNotes"></textarea></div>
+        </div>
+        <div class="modal__actions" style="justify-content:space-between;">
+            <button class="modal__btn" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);" onclick="deleteOnCall()">Delete</button>
+            <div style="display:flex;gap:8px;">
+                <button class="modal__btn modal__btn--cancel" onclick="closeModal('editOnCallModal')">Cancel</button>
+                <button class="modal__btn modal__btn--save" onclick="saveOnCall()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Driver Modal -->
+<div class="modal-overlay" id="addDriverModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title">Add Driver</div><button class="modal__close" onclick="closeModal('addDriverModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Full Name</label><input id="newDriverName" placeholder="First Last"></div>
+            <div class="modal__field"><label>Phone</label><input id="newDriverPhone" placeholder="(649) 000-0000"></div>
+            <div class="modal__field"><label>Status</label><select id="newDriverStatus"><option>Available</option><option>Off Duty</option></select></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('addDriverModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="addDriver()">Add Driver</button>
+        </div>
+    </div>
+</div>
+
+<!-- Driver Status Modal -->
+<div class="modal-overlay" id="drvStatusModal">
+    <div class="modal">
+        <div class="modal__header"><div class="modal__title" id="drvStatusTitle">Update Driver</div><button class="modal__close" onclick="closeModal('drvStatusModal')">×</button></div>
+        <div class="modal__body">
+            <div class="modal__field"><label>Status</label><select id="drvNewStatus"><option>Available</option><option>On Trip</option><option>Off Duty</option></select></div>
+        </div>
+        <div class="modal__actions">
+            <button class="modal__btn modal__btn--cancel" onclick="closeModal('drvStatusModal')">Cancel</button>
+            <button class="modal__btn modal__btn--save" onclick="saveDrvStatus()">Update</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ================================================================
+   MOCK DATA
+   ================================================================ */
+const NOW = new Date();
+const TODAY = NOW.toISOString().split('T')[0];
+
+const DRIVERS = [
+    {id:1,name:'Sharnia W.',status:'On Trip',phone:'(649) 331-0861'},
+    {id:2,name:'Marcus T.',status:'Available',phone:'(649) 342-1155'},
+    {id:3,name:'Devon R.',status:'Available',phone:'(649) 356-7890'},
+    {id:4,name:'Jamal K.',status:'Off Duty',phone:'(649) 378-4421'},
+];
+const VEHICLES = [
+    {id:1,name:'Black Tahoe 01',type:'SUV',make:'Chevrolet Tahoe',year:2023,plate:'TCI-4521',status:'In Service',location:'En route',odometer:28450,nextServiceDate:'2026-05-15',nextServiceMiles:30000,cleanStatus:'Clean',lastCleaned:mt(-6)},
+    {id:2,name:'Black Tahoe 02',type:'SUV',make:'Chevrolet Tahoe',year:2024,plate:'TCI-6738',status:'Available',location:'Main garage',odometer:12300,nextServiceDate:'2026-07-01',nextServiceMiles:15000,cleanStatus:'Clean',lastCleaned:mt(-2)},
+    {id:3,name:'Luxury Van 01',type:'Van',make:'Mercedes Sprinter',year:2023,plate:'TCI-2209',status:'Available',location:'Main garage',odometer:35200,nextServiceDate:'2026-04-20',nextServiceMiles:37500,cleanStatus:'Needs Cleaning',lastCleaned:mt(-48)},
+    {id:4,name:'Luxury Van 02',type:'Van',make:'Mercedes Sprinter',year:2024,plate:'TCI-8815',status:'Available',location:'Airport lot',odometer:8900,nextServiceDate:'2026-08-10',nextServiceMiles:10000,cleanStatus:'Clean',lastCleaned:mt(-4)},
+];
+let MAINT_LOGS = [
+    {vehicleId:1,date:'2026-03-01',type:'Oil Change',desc:'Full synthetic oil change + filter',odometer:27800,cost:85},
+    {vehicleId:1,date:'2026-01-15',type:'Tire Rotation',desc:'Rotated all 4 tires, checked pressure',odometer:25200,cost:40},
+    {vehicleId:3,date:'2026-02-20',type:'AC Service',desc:'Recharged AC, replaced cabin filter',odometer:34000,cost:150},
+    {vehicleId:2,date:'2026-02-01',type:'Full Service',desc:'Oil, filters, brakes inspection, fluid top-up',odometer:11500,cost:220},
+];
+
+function mt(h){return new Date(NOW.getTime()+h*3600000);}
+function fT(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});}
+function fDT(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+fT(d);}
+
+let TRIPS = [
+    {conf:'WV-1001',pickup_dt:mt(-0.5),pickup_loc:'PLS Airport',dropoff_loc:'Grace Bay Club',passenger:'James Morrison',phone:'+1 305-555-0121',service:'Airport Transfer',driver_id:1,vehicle_id:1,status:'Picked Up',payment:'Paid',total:85,notes:'Meet at arrivals',client:'Direct'},
+    {conf:'WV-1002',pickup_dt:mt(0.5),pickup_loc:'Wymara Resort',dropoff_loc:'PLS Airport',passenger:'Sarah Chen',phone:'+1 212-555-0198',service:'Airport Transfer',driver_id:2,vehicle_id:2,status:'En Route',payment:'Paid',total:75,notes:'',client:'Wymara Concierge'},
+    {conf:'WV-1003',pickup_dt:mt(1.5),pickup_loc:'PLS Airport',dropoff_loc:'Shore Club',passenger:'Robert & Lisa Taylor',phone:'+1 416-555-0334',service:'Airport Transfer',driver_id:3,vehicle_id:3,status:'Confirmed',payment:'Deposit Paid',total:120,notes:'Flight AA2847',client:'Direct'},
+    {conf:'WV-1004',pickup_dt:mt(3),pickup_loc:'Grace Bay Club',dropoff_loc:'Sapodilla Bay',passenger:'Michael Davis',phone:'+1 786-555-0445',service:'Hotel/Resort',driver_id:2,vehicle_id:2,status:'Confirmed',payment:'Unpaid',total:65,notes:'',client:'Grace Bay Club'},
+    {conf:'WV-1005',pickup_dt:mt(4.5),pickup_loc:'The Palms',dropoff_loc:'Chalk Sound',passenger:'Emily Watson',phone:'+44 20-5555-0778',service:'Hotel/Resort',driver_id:null,vehicle_id:null,status:'New',payment:'Unpaid',total:95,notes:'Needs car seat',client:'Direct'},
+    {conf:'WV-1006',pickup_dt:mt(6),pickup_loc:'PLS Airport',dropoff_loc:'Beaches Resort',passenger:'Johnson Family',phone:'+1 917-555-0662',service:'Airport Transfer',driver_id:3,vehicle_id:4,status:'Confirmed',payment:'Paid',total:110,notes:'4 pax + luggage',client:'Direct'},
+    {conf:'WV-1007',pickup_dt:mt(8),pickup_loc:'West Bay Club',dropoff_loc:'Da Conch Shack',passenger:'TCI Realty Group',phone:'+1 649-555-0990',service:'Corporate',driver_id:null,vehicle_id:null,status:'New',payment:'Unpaid',total:150,notes:'Corporate account',client:'TCI Realty'},
+    {conf:'WV-1008',pickup_dt:mt(14),pickup_loc:'PLS Airport',dropoff_loc:'Seven Stars Resort',passenger:'Ana Gutierrez',phone:'+1 954-555-0113',service:'Airport Transfer',driver_id:1,vehicle_id:1,status:'Confirmed',payment:'Deposit Paid',total:90,notes:'',client:'Direct'},
+    {conf:'WV-1009',pickup_dt:mt(20),pickup_loc:'Grace Bay',dropoff_loc:'Blue Haven Marina',passenger:'Thompson Wedding',phone:'+1 404-555-0887',service:'Event',driver_id:3,vehicle_id:3,status:'Confirmed',payment:'Paid',total:350,notes:'Wedding party x8',client:'Thompson Group'},
+    {conf:'WV-1010',pickup_dt:mt(26),pickup_loc:'PLS Airport',dropoff_loc:'The Palms',passenger:'David Kim',phone:'+82 10-5555-4412',service:'Airport Transfer',driver_id:2,vehicle_id:2,status:'Confirmed',payment:'Unpaid',total:80,notes:'',client:'Direct'},
+    {conf:'WV-1011',pickup_dt:mt(-2),pickup_loc:'Alexandra Resort',dropoff_loc:'PLS Airport',passenger:'Mark Stevens',phone:'+1 310-555-0776',service:'Airport Transfer',driver_id:1,vehicle_id:1,status:'Completed',payment:'Paid',total:70,notes:'',client:'Direct'},
+    {conf:'WV-1012',pickup_dt:mt(-4),pickup_loc:'PLS Airport',dropoff_loc:'Wymara Resort',passenger:'Claire Dubois',phone:'+33 6-5555-2201',service:'Airport Transfer',driver_id:3,vehicle_id:2,status:'Completed',payment:'Paid',total:85,notes:'VIP client',client:'Wymara Concierge'},
+    {conf:'WV-1013',pickup_dt:mt(-26),pickup_loc:'PLS Airport',dropoff_loc:'Grace Bay Club',passenger:'Tony Russo',phone:'+1 617-555-0443',service:'Airport Transfer',driver_id:2,vehicle_id:1,status:'Completed',payment:'Paid',total:85,notes:'',client:'Direct'},
+    {conf:'WV-1014',pickup_dt:mt(-30),pickup_loc:'Shore Club',dropoff_loc:'Leeward Marina',passenger:'Island Excursions Ltd',phone:'+1 649-555-1122',service:'Corporate',driver_id:1,vehicle_id:3,status:'Completed',payment:'Paid',total:120,notes:'',client:'Island Excursions'},
+    {conf:'WV-1015',pickup_dt:mt(-50),pickup_loc:'PLS Airport',dropoff_loc:'The Palms',passenger:'Sandra Mitchell',phone:'+1 404-555-9988',service:'Airport Transfer',driver_id:3,vehicle_id:2,status:'Cancelled',payment:'Refunded',total:75,notes:'Flight cancelled',client:'Direct'},
+];
+
+const ALERTS = [
+    {id:1,priority:'Med',type:'Payment Issue',related:'WV-1004',status:'Open',assignedTo:'',created:mt(-3),comment:'Client hasn\'t paid, trip is today'},
+    {id:2,priority:'Med',type:'Payment Issue',related:'WV-1005',status:'Open',assignedTo:'',created:mt(-2),comment:'Unpaid — no contact info confirmed'},
+    {id:3,priority:'High',type:'Payment Issue',related:'WV-1007',status:'Open',assignedTo:'Sharnia W.',created:mt(-1),comment:'Corporate account, $150 outstanding'},
+    {id:4,priority:'Low',type:'Maintenance Due',related:'Tahoe 01',status:'Open',assignedTo:'',created:mt(-24),comment:'Service due within 30 days'},
+    {id:5,priority:'Med',type:'Maintenance Due',related:'Van 01',status:'Open',assignedTo:'',created:mt(-12),comment:'AC check recommended, 500 miles to next service'},
+    {id:6,priority:'Med',type:'Maintenance Due',related:'Van 01',status:'Resolved',assignedTo:'Marcus T.',created:mt(-72),comment:'AC serviced',resolvedAt:mt(-48)},
+    {id:7,priority:'Low',type:'Payment Issue',related:'WV-1013',status:'Resolved',assignedTo:'Sharnia W.',created:mt(-48),comment:'Paid via Zelle',resolvedAt:mt(-24)},
+];
+
+/* ================================================================
+   HELPERS
+   ================================================================ */
+document.getElementById('todayDate').textContent = NOW.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · '+fT(NOW);
+
+/* === SIDEBAR TOGGLE === */
+const sidebar=document.getElementById('sidebar');
+const mainEl=document.querySelector('.main');
+const hamburgerBtn=document.getElementById('hamburgerBtn');
+const sidebarClose=document.getElementById('sidebarClose');
+let sidebarOpen=true;
+
+function toggleSidebar(){
+    sidebarOpen=!sidebarOpen;
+    if(sidebarOpen){
+        sidebar.classList.remove('collapsed');
+        mainEl.classList.remove('expanded');
+    }else{
+        sidebar.classList.add('collapsed');
+        mainEl.classList.add('expanded');
+    }
+}
+
+hamburgerBtn.addEventListener('click',toggleSidebar);
+sidebarClose.addEventListener('click',toggleSidebar);
+
+// On mobile, close sidebar when clicking a tab
+if(window.innerWidth<=768){
+    sidebarOpen=false;
+    sidebar.classList.add('collapsed');
+    mainEl.classList.add('expanded');
+}
+
+const pillMap={'New':'pill--purple','Confirmed':'pill--blue','Dispatched':'pill--blue','En Route':'pill--orange','Picked Up':'pill--accent','Completed':'pill--green','Cancelled':'pill--red','No-show':'pill--red','Paid':'pill--green','Deposit Paid':'pill--orange','Unpaid':'pill--red','Refunded':'pill--gray','High':'pill--red','Med':'pill--orange','Low':'pill--gray','Open':'pill--red','Sedan':'pill--blue','SUV':'pill--accent','Van':'pill--purple','Multiple':'pill--green','Available':'pill--green','On Trip':'pill--orange','Off Duty':'pill--gray','In Service':'pill--orange','Maintenance':'pill--red','Hold':'pill--gray','Oil Change':'pill--blue','Tire Rotation':'pill--blue','Brake Service':'pill--orange','AC Service':'pill--blue','Full Service':'pill--green','Repair':'pill--red','Inspection':'pill--accent','Other':'pill--gray'};
+function pill(s){return `<span class="pill ${pillMap[s]||'pill--gray'}">${s}</span>`;}
+function dN(id){if(!id)return'<span style="color:var(--red);font-weight:600;font-size:11px">⚠ Unassigned</span>';const d=DRIVERS.find(x=>x.id===id);return d?d.name:'—';}
+function dNtext(id){if(!id)return'Unassigned';const d=DRIVERS.find(x=>x.id===id);return d?d.name:'—';}
+function vN(id){if(!id)return'<span style="color:var(--text-muted)">—</span>';const v=VEHICLES.find(x=>x.id===id);return v?v.name:'—';}
+function vNtext(id){if(!id)return'—';const v=VEHICLES.find(x=>x.id===id);return v?v.name:'—';}
+
+/* ================================================================
+   TAB NAVIGATION
+   ================================================================ */
+const tabTitles = {
+    overview:'Dispatch Overview <span>Today\'s operations at a glance</span>',
+    trips:'Trips <span>All bookings and dispatch</span>',
+    drivers:'Drivers <span>Workforce and availability</span>',
+    fleet:'Fleet <span>Vehicle management</span>',
+    alerts:'Alerts / Tasks <span>Issues requiring attention</span>',
+    financial:'Financial <span>Revenue and payments</span>',
+    payroll:'Payroll <span>Driver and staff payments</span>',
+};
+
+document.querySelectorAll('[data-tab]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.sidebar__link').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+        document.getElementById('tab-'+tab).classList.add('active');
+        document.getElementById('pageTitle').innerHTML = tabTitles[tab]||'';
+        if(tab==='trips') renderTripsTab();
+        if(tab==='drivers') renderDriversTab();
+        if(tab==='fleet') renderFleetTab();
+        if(tab==='alerts') renderAlertsTab();
+    });
+});
+
+/* ================================================================
+   TAB A — OVERVIEW
+   ================================================================ */
+let ovRange=24, ovSearch='', ovSvcFilter='';
+
+function renderOverviewKPIs(){
+    const today=TRIPS.filter(t=>t.pickup_dt.toDateString()===NOW.toDateString());
+    const next24=TRIPS.filter(t=>t.pickup_dt>=NOW&&t.pickup_dt<=mt(24));
+    const unassigned=TRIPS.filter(t=>!t.driver_id&&t.status!=='Completed'&&t.status!=='Cancelled');
+    const onDuty=DRIVERS.filter(d=>d.status!=='Off Duty').length;
+    const inProgress=TRIPS.filter(t=>t.status==='En Route'||t.status==='Picked Up').length;
+    const late=TRIPS.filter(t=>t.pickup_dt<NOW&&!['Completed','Cancelled','Picked Up','En Route'].includes(t.status)).length;
+    const cancelled=today.filter(t=>t.status==='Cancelled').length;
+    const unpaid=TRIPS.filter(t=>t.payment==='Unpaid'&&t.status!=='Cancelled');
+    const unpaidTotal=unpaid.reduce((s,t)=>s+t.total,0);
+
+    document.getElementById('kpiTripsToday').textContent=today.length;
+    document.getElementById('kpiNext24').textContent=next24.length;
+    document.getElementById('kpiUnassigned').textContent=unassigned.length;
+    document.getElementById('kpiOnDuty').textContent=onDuty;
+    document.getElementById('kpiOnDutySub').textContent=`of ${DRIVERS.length} total`;
+    document.getElementById('kpiInProgress').textContent=inProgress;
+    document.getElementById('kpiLate').textContent=late;
+    document.getElementById('kpiCancelled').textContent=cancelled;
+    document.getElementById('kpiUnpaid').textContent=unpaid.length;
+    document.getElementById('kpiUnpaidSub').textContent=`$${unpaidTotal} outstanding`;
+}
+
+function renderOvPickups(){
+    const cutoff=new Date(NOW.getTime()+ovRange*3600000);
+    let f=TRIPS.filter(t=>t.pickup_dt>=NOW&&t.pickup_dt<=cutoff&&!['Completed','Cancelled'].includes(t.status));
+    if(ovSearch){const s=ovSearch.toLowerCase();f=f.filter(t=>t.conf.toLowerCase().includes(s)||t.passenger.toLowerCase().includes(s)||t.pickup_loc.toLowerCase().includes(s));}
+    if(ovSvcFilter)f=f.filter(t=>t.service===ovSvcFilter);
+    f.sort((a,b)=>a.pickup_dt-b.pickup_dt);
+    document.getElementById('ovPickupCount').textContent=f.length;
+    document.getElementById('ovPickupsTable').innerHTML=f.map(t=>`<tr>
+        <td class="mono primary">${t.conf}</td><td class="mono">${fDT(t.pickup_dt)}</td><td class="primary">${t.pickup_loc}</td>
+        <td class="primary">${t.passenger}<br><span style="color:var(--text-muted);font-size:10px">${t.phone}</span></td>
+        <td>${t.service}</td><td>${dN(t.driver_id)}</td><td>${vN(t.vehicle_id)}</td><td>${pill(t.status)}</td><td>${pill(t.payment)}</td>
+    </tr>`).join('')||'<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted)">No upcoming pickups in this range</td></tr>';
+}
+
+function renderOvUnassigned(){
+    const u=TRIPS.filter(t=>!t.driver_id&&!['Completed','Cancelled'].includes(t.status)).sort((a,b)=>a.pickup_dt-b.pickup_dt);
+    document.getElementById('ovUnassignedCount').textContent=u.length;
+    document.getElementById('ovUnassignedTable').innerHTML=u.map(t=>`<tr><td class="mono primary">${t.conf}</td><td class="mono">${fT(t.pickup_dt)}</td><td class="primary">${t.passenger}</td><td>${t.service}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--green);padding:16px">All trips assigned ✓</td></tr>';
+}
+
+function renderOvAlerts(){
+    const open=ALERTS.filter(a=>a.status==='Open'||a.status==='In Progress');
+    document.getElementById('ovAlertCount').textContent=open.length;
+    document.getElementById('ovAlertsTable').innerHTML=open.slice(0,10).map(a=>`<tr><td>${pill(a.priority)}</td><td style="font-size:11px">${a.type}</td><td class="mono" style="color:var(--accent);font-size:11px">${a.related}</td></tr>`).join('');
+}
+
+function renderDonut(){
+    const s={};TRIPS.forEach(t=>{s[t.status]=(s[t.status]||0)+1;});
+    const c={'Completed':'#22c55e','Confirmed':'#3b82f6','En Route':'#f59e0b','Picked Up':'#c9a84c','New':'#a855f7','Cancelled':'#ef4444','No-show':'#ef4444'};
+    const e=Object.entries(s),tot=e.reduce((a,x)=>a+x[1],0);
+    const cv=document.getElementById('donutChart'),ctx=cv.getContext('2d'),cx=70,cy=70,r=55,inner=35;
+    let ang=-Math.PI/2;ctx.clearRect(0,0,140,140);
+    e.forEach(([st,cnt])=>{const sl=(cnt/tot)*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,ang,ang+sl);ctx.arc(cx,cy,inner,ang+sl,ang,true);ctx.closePath();ctx.fillStyle=c[st]||'#556677';ctx.fill();ang+=sl;});
+    ctx.fillStyle='#e8ecf1';ctx.font='bold 22px DM Sans';ctx.textAlign='center';ctx.fillText(tot,cx,cy+2);
+    ctx.fillStyle='#556677';ctx.font='10px DM Sans';ctx.fillText('trips',cx,cy+14);
+    document.getElementById('donutLegend').innerHTML=e.map(([st,cnt])=>`<div class="donut-legend-item"><span class="swatch" style="background:${c[st]||'#556677'}"></span>${st}<span class="val">${cnt}</span></div>`).join('');
+}
+
+function renderSchedule(){
+    const el=document.getElementById('dailySchedule');
+    const todayTrips=TRIPS.filter(t=>t.pickup_dt.toDateString()===NOW.toDateString());
+    const nh=NOW.getHours(),nm=NOW.getMinutes();
+    let html='';
+    for(let h=5;h<=23;h++){
+        const isNow=h===nh;
+        const hTrips=todayTrips.filter(t=>t.pickup_dt.getHours()===h);
+        const label=`${h%12||12}:00${h<12?' AM':' PM'}`;
+        html+=`<div class="schedule__row${isNow?' schedule__row--now':''}">`;
+        html+=`<div class="schedule__hour">${label}</div><div class="schedule__lane">`;
+        hTrips.forEach(t=>{
+            let bc='schedule__block--confirmed';
+            if(t.status==='Completed')bc='schedule__block--completed';
+            else if(t.status==='En Route'||t.status==='Picked Up')bc='schedule__block--inprogress';
+            else if(t.status==='New')bc='schedule__block--new';
+            const dc=t.driver_id?'schedule__block-driver':'schedule__block-driver schedule__block-driver--unassigned';
+            html+=`<div class="schedule__block ${bc}"><span class="schedule__block-conf">${t.conf}</span><div class="schedule__block-info"><span class="schedule__block-passenger">${t.passenger}</span><span class="schedule__block-detail">${t.pickup_loc} → ${t.dropoff_loc}</span></div><span class="${dc}">${dNtext(t.driver_id)}</span></div>`;
+        });
+        html+=`</div>`;
+        if(isNow){const p=(nm/60)*48;html+=`<div class="schedule__now-dot" style="top:${p}px;"></div><div class="schedule__now-line" style="top:${p}px;"></div>`;}
+        html+=`</div>`;
+    }
+    el.innerHTML=html;
+    setTimeout(()=>{const r=el.querySelector('.schedule__row--now');if(r)r.scrollIntoView({behavior:'smooth',block:'center'});},300);
+}
+
+// Overview filter events
+document.querySelectorAll('[data-range]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('active'));b.classList.add('active');ovRange=parseInt(b.dataset.range);renderOvPickups();});});
+document.getElementById('ovSearch').addEventListener('input',e=>{ovSearch=e.target.value;renderOvPickups();});
+document.getElementById('ovServiceFilter').addEventListener('change',e=>{ovSvcFilter=e.target.value;renderOvPickups();});
+
+function renderOverview(){
+    renderOverviewKPIs();renderOvPickups();renderOvUnassigned();renderOvAlerts();renderDonut();renderSchedule();
+    // Update sidebar badge
+    const openAlerts=ALERTS.filter(a=>a.status!=='Resolved').length;
+    const badge=document.getElementById('sidebarAlertBadge');
+    if(badge){badge.textContent=openAlerts;badge.style.display=openAlerts?'':'none';}
+}
+
+/* ================================================================
+   TAB B — TRIPS (Calendar + Table)
+   ================================================================ */
+let tripSearchVal='',tripStatusVal='',tripServiceVal='',tripDriverVal='',tripPaymentVal='',tripUnassignedVal=false;
+let tripSortKey='pickup_dt',tripSortDir='desc',tripPage=1;
+const TRIPS_PER_PAGE=10;
+let tripViewMode='daily'; // daily | weekly | table
+let tripViewDate=new Date(NOW); // current date for calendar nav
+let expandedConf=null; // currently expanded block
+
+function populateDriverFilter(){
+    const sel=document.getElementById('tripDriverFilter');
+    DRIVERS.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name;sel.appendChild(o);});
+}
+
+function getFilteredTrips(){
+    let f=[...TRIPS];
+    if(tripSearchVal){const s=tripSearchVal.toLowerCase();f=f.filter(t=>t.conf.toLowerCase().includes(s)||t.passenger.toLowerCase().includes(s)||t.pickup_loc.toLowerCase().includes(s)||t.dropoff_loc.toLowerCase().includes(s)||(t.client||'').toLowerCase().includes(s));}
+    if(tripStatusVal)f=f.filter(t=>t.status===tripStatusVal);
+    if(tripServiceVal)f=f.filter(t=>t.service===tripServiceVal);
+    if(tripDriverVal)f=f.filter(t=>t.driver_id===parseInt(tripDriverVal));
+    if(tripPaymentVal)f=f.filter(t=>t.payment===tripPaymentVal);
+    if(tripUnassignedVal)f=f.filter(t=>!t.driver_id);
+    f.sort((a,b)=>{
+        let va=a[tripSortKey],vb=b[tripSortKey];
+        if(tripSortKey==='pickup_dt'){va=a.pickup_dt.getTime();vb=b.pickup_dt.getTime();}
+        if(tripSortKey==='total'){va=a.total;vb=b.total;}
+        if(tripSortKey==='driver'){va=dNtext(a.driver_id);vb=dNtext(b.driver_id);}
+        if(typeof va==='string')va=va.toLowerCase();
+        if(typeof vb==='string')vb=vb.toLowerCase();
+        if(va<vb)return tripSortDir==='asc'?-1:1;
+        if(va>vb)return tripSortDir==='asc'?1:-1;
+        return 0;
+    });
+    return f;
+}
+
+// Block class helper
+function blockClass(t){
+    if(t.status==='Completed')return'cal-block--completed';
+    if(t.status==='En Route'||t.status==='Picked Up')return'cal-block--inprogress';
+    if(t.status==='Cancelled'||t.status==='No-show')return'cal-block--cancelled';
+    if(t.status==='New')return'cal-block--new';
+    return'cal-block--confirmed';
+}
+
+// Build inline edit HTML for a trip
+function buildEditFields(t){
+    const pad=n=>String(n).padStart(2,'0');
+    const dtVal=`${t.pickup_dt.getFullYear()}-${pad(t.pickup_dt.getMonth()+1)}-${pad(t.pickup_dt.getDate())}T${pad(t.pickup_dt.getHours())}:${pad(t.pickup_dt.getMinutes())}`;
+    const dOpts='<option value="">Unassigned</option>'+DRIVERS.map(d=>`<option value="${d.id}"${t.driver_id===d.id?' selected':''}>${d.name}</option>`).join('');
+    const vOpts='<option value="">None</option>'+VEHICLES.map(v=>`<option value="${v.id}"${t.vehicle_id===v.id?' selected':''}>${v.name}</option>`).join('');
+    return `<div class="cal-detail-edit">
+        <div class="cal-edit-grid">
+            <div class="cal-edit-field"><label>Passenger</label><input id="ie_pass_${t.conf}" value="${t.passenger}"></div>
+            <div class="cal-edit-field"><label>Phone</label><input id="ie_phone_${t.conf}" value="${t.phone}"></div>
+            <div class="cal-edit-field"><label>Pickup Time</label><input type="datetime-local" id="ie_dt_${t.conf}" value="${dtVal}"></div>
+            <div class="cal-edit-field"><label>Service</label><select id="ie_svc_${t.conf}"><option${t.service==='Airport Transfer'?' selected':''}>Airport Transfer</option><option${t.service==='Hotel/Resort'?' selected':''}>Hotel/Resort</option><option${t.service==='Corporate'?' selected':''}>Corporate</option><option${t.service==='Event'?' selected':''}>Event</option></select></div>
+            <div class="cal-edit-field"><label>Pickup Location</label><input id="ie_ploc_${t.conf}" value="${t.pickup_loc}"></div>
+            <div class="cal-edit-field"><label>Dropoff Location</label><input id="ie_dloc_${t.conf}" value="${t.dropoff_loc}"></div>
+            <div class="cal-edit-field"><label>Driver</label><select id="ie_drv_${t.conf}">${dOpts}</select></div>
+            <div class="cal-edit-field"><label>Vehicle</label><select id="ie_veh_${t.conf}">${vOpts}</select></div>
+            <div class="cal-edit-field"><label>Status</label><select id="ie_st_${t.conf}"><option${t.status==='New'?' selected':''}>New</option><option${t.status==='Confirmed'?' selected':''}>Confirmed</option><option${t.status==='En Route'?' selected':''}>En Route</option><option${t.status==='Picked Up'?' selected':''}>Picked Up</option><option${t.status==='Completed'?' selected':''}>Completed</option><option${t.status==='Cancelled'?' selected':''}>Cancelled</option><option${t.status==='No-show'?' selected':''}>No-show</option></select></div>
+            <div class="cal-edit-field"><label>Payment</label><select id="ie_pay_${t.conf}"><option${t.payment==='Unpaid'?' selected':''}>Unpaid</option><option${t.payment==='Deposit Paid'?' selected':''}>Deposit Paid</option><option${t.payment==='Paid'?' selected':''}>Paid</option><option${t.payment==='Refunded'?' selected':''}>Refunded</option></select></div>
+            <div class="cal-edit-field"><label>Total ($)</label><input type="number" id="ie_tot_${t.conf}" value="${t.total}"></div>
+            <div class="cal-edit-field"><label>Client</label><input id="ie_cli_${t.conf}" value="${t.client||''}"></div>
+        </div>
+        <div class="cal-edit-field"><label>Notes</label><textarea id="ie_note_${t.conf}">${t.notes||''}</textarea></div>
+        <div class="cal-edit-actions">
+            <button class="cal-edit-btn cal-edit-btn--cancel-trip" onclick="event.stopPropagation();quickCancel('${t.conf}')">Cancel Trip</button>
+            <button class="cal-edit-btn cal-edit-btn--close" onclick="event.stopPropagation();collapseBlock()">Close</button>
+            <button class="cal-edit-btn cal-edit-btn--save" onclick="event.stopPropagation();inlineSave('${t.conf}')">Save Changes</button>
+        </div>
+    </div>`;
+}
+
+// Build a single block HTML
+function buildBlock(t,compact){
+    const isExpanded=expandedConf===t.conf;
+    const dTag=t.driver_id?`<span class="cal-block__driver-tag">${dNtext(t.driver_id)}</span>`:`<span class="cal-block__driver-tag cal-block__driver-tag--unassigned">Unassigned</span>`;
+    return `<div class="cal-block ${blockClass(t)}${isExpanded?' expanded editing':''}" onclick="toggleBlock('${t.conf}')" data-conf="${t.conf}">
+        <div class="cal-block__top">
+            <span class="cal-block__conf">${t.conf}</span>
+            <span class="cal-block__time">${fT(t.pickup_dt)}</span>
+            ${pill(t.status)}
+            ${dTag}
+        </div>
+        <div class="cal-block__name">${t.passenger}</div>
+        ${!compact?`<div class="cal-block__route">${t.pickup_loc} → ${t.dropoff_loc}</div>`:''}
+        <div class="cal-block__detail">
+            <div class="cal-detail-grid">
+                <div class="cal-detail-item"><label>Service</label><span>${t.service}</span></div>
+                <div class="cal-detail-item"><label>Client</label><span>${t.client||'Direct'}</span></div>
+                <div class="cal-detail-item"><label>Pickup</label><span>${t.pickup_loc}</span></div>
+                <div class="cal-detail-item"><label>Dropoff</label><span>${t.dropoff_loc}</span></div>
+                <div class="cal-detail-item"><label>Phone</label><span>${t.phone}</span></div>
+                <div class="cal-detail-item"><label>Total</label><span>$${t.total}</span></div>
+                <div class="cal-detail-item"><label>Payment</label><span>${pill(t.payment)}</span></div>
+                <div class="cal-detail-item"><label>Notes</label><span>${t.notes||'—'}</span></div>
+            </div>
+            ${buildEditFields(t)}
+        </div>
+    </div>`;
+}
+
+function toggleBlock(conf){
+    if(expandedConf===conf){expandedConf=null;}
+    else{expandedConf=conf;}
+    renderCurrentTripView();
+}
+function collapseBlock(){expandedConf=null;renderCurrentTripView();}
+
+function inlineSave(conf){
+    const t=TRIPS.find(x=>x.conf===conf);if(!t)return;
+    t.passenger=document.getElementById('ie_pass_'+conf).value;
+    t.phone=document.getElementById('ie_phone_'+conf).value;
+    const dtVal=document.getElementById('ie_dt_'+conf).value;
+    if(dtVal)t.pickup_dt=new Date(dtVal);
+    t.service=document.getElementById('ie_svc_'+conf).value;
+    t.pickup_loc=document.getElementById('ie_ploc_'+conf).value;
+    t.dropoff_loc=document.getElementById('ie_dloc_'+conf).value;
+    const dv=document.getElementById('ie_drv_'+conf).value;
+    t.driver_id=dv?parseInt(dv):null;
+    const vv=document.getElementById('ie_veh_'+conf).value;
+    t.vehicle_id=vv?parseInt(vv):null;
+    t.status=document.getElementById('ie_st_'+conf).value;
+    t.payment=document.getElementById('ie_pay_'+conf).value;
+    t.total=parseInt(document.getElementById('ie_tot_'+conf).value)||0;
+    t.client=document.getElementById('ie_cli_'+conf).value;
+    t.notes=document.getElementById('ie_note_'+conf).value;
+    expandedConf=null;
+    refreshAll();
+    showToast(`${conf} updated`);
+}
+
+// === DATE NAVIGATION ===
+function navDate(dir){
+    if(tripViewMode==='daily')tripViewDate.setDate(tripViewDate.getDate()+dir);
+    else if(tripViewMode==='weekly')tripViewDate.setDate(tripViewDate.getDate()+(dir*7));
+    else if(tripViewMode==='monthly')tripViewDate.setMonth(tripViewDate.getMonth()+dir);
+    renderCurrentTripView();
+}
+function navDateToday(){tripViewDate=new Date(NOW);renderCurrentTripView();}
+
+function updateDateLabel(){
+    const el=document.getElementById('tripDateLabel');
+    if(tripViewMode==='daily'){
+        el.textContent=tripViewDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    }else if(tripViewMode==='weekly'){
+        const start=new Date(tripViewDate);start.setDate(start.getDate()-start.getDay());
+        const end=new Date(start);end.setDate(end.getDate()+6);
+        el.textContent=start.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' — '+end.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    }else if(tripViewMode==='monthly'){
+        el.textContent=tripViewDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    }else{
+        el.textContent='All Trips';
+    }
+}
+
+// === DAILY VIEW ===
+function renderTripDaily(){
+    const el=document.getElementById('tripDailySchedule');
+    const filtered=getFilteredTrips().filter(t=>t.pickup_dt.toDateString()===tripViewDate.toDateString());
+    const nh=NOW.getHours(),nm=NOW.getMinutes();
+    const isToday=tripViewDate.toDateString()===NOW.toDateString();
+    let html='';
+    for(let h=5;h<=23;h++){
+        const isNow=isToday&&h===nh;
+        const hTrips=filtered.filter(t=>t.pickup_dt.getHours()===h);
+        html+=`<div class="schedule__row${isNow?' schedule__row--now':''}">`;
+        html+=`<div class="schedule__hour">${h%12||12}:00${h<12?' AM':' PM'}</div>`;
+        html+=`<div class="schedule__lane">${hTrips.map(t=>buildBlock(t,false)).join('')}</div>`;
+        if(isNow){const p=(nm/60)*48;html+=`<div class="schedule__now-dot" style="top:${p}px;"></div><div class="schedule__now-line" style="top:${p}px;"></div>`;}
+        html+=`</div>`;
+    }
+    el.innerHTML=html||'<div style="padding:40px;text-align:center;color:var(--text-muted)">No trips for this day</div>';
+}
+
+// === WEEKLY VIEW ===
+function renderTripWeekly(){
+    const el=document.getElementById('tripWeekGrid');
+    const filtered=getFilteredTrips();
+    const weekStart=new Date(tripViewDate);weekStart.setDate(weekStart.getDate()-weekStart.getDay());
+    const days=[];for(let i=0;i<7;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);days.push(d);}
+    const isToday=d=>d.toDateString()===NOW.toDateString();
+
+    let html='<div class="week-grid__header"></div>';
+    days.forEach(d=>{html+=`<div class="week-grid__header${isToday(d)?' week-grid__header--today':''}">${d.toLocaleDateString('en-US',{weekday:'short'})}<br><span style="font-size:13px;font-weight:700;color:${isToday(d)?'var(--accent)':'var(--text-primary)'}">${d.getDate()}</span></div>`;});
+
+    for(let h=6;h<=22;h++){
+        html+=`<div class="week-grid__hour">${h%12||12}${h<12?'a':'p'}</div>`;
+        days.forEach(d=>{
+            const dayTrips=filtered.filter(t=>t.pickup_dt.toDateString()===d.toDateString()&&t.pickup_dt.getHours()===h);
+            html+=`<div class="week-grid__cell${isToday(d)?' week-grid__cell--today':''}">${dayTrips.map(t=>buildBlock(t,true)).join('')}</div>`;
+        });
+    }
+    el.innerHTML=html;
+}
+
+// === TABLE VIEW ===
+function renderTripsTable(){
+    const filtered=getFilteredTrips();
+    const totalPages=Math.ceil(filtered.length/TRIPS_PER_PAGE);
+    if(tripPage>totalPages)tripPage=totalPages||1;
+    const start=(tripPage-1)*TRIPS_PER_PAGE;
+    const page=filtered.slice(start,start+TRIPS_PER_PAGE);
+    document.getElementById('tripCount').textContent=filtered.length;
+    document.getElementById('tripsTableBody').innerHTML=page.map(t=>`<tr>
+        <td class="mono primary">${t.conf}</td><td>${pill(t.status)}</td><td class="mono">${fDT(t.pickup_dt)}</td>
+        <td class="primary">${t.pickup_loc}</td><td>${t.dropoff_loc}</td><td>${t.service}</td>
+        <td class="primary">${t.passenger}<br><span style="color:var(--text-muted);font-size:10px">${t.phone}</span></td>
+        <td style="font-size:11px">${t.client||'—'}</td><td>${dN(t.driver_id)}</td><td>${vN(t.vehicle_id)}</td>
+        <td class="mono">$${t.total}</td><td>${pill(t.payment)}</td>
+        <td style="font-size:10px;color:var(--text-muted);max-width:80px;overflow:hidden;text-overflow:ellipsis">${t.notes||'—'}</td>
+        <td><div class="row-actions">
+            <button class="row-action" onclick="openEditTrip('${t.conf}')">Edit</button>
+            ${t.status==='Confirmed'?`<button class="row-action row-action--status" onclick="quickStatus('${t.conf}','En Route')">→ En Route</button>`:''}
+            ${t.status==='En Route'?`<button class="row-action row-action--status" onclick="quickStatus('${t.conf}','Picked Up')">→ Picked Up</button>`:''}
+            ${t.status==='Picked Up'?`<button class="row-action row-action--status" onclick="quickStatus('${t.conf}','Completed')">→ Complete</button>`:''}
+            ${!['Completed','Cancelled'].includes(t.status)?`<button class="row-action" style="color:var(--red);border-color:var(--red-border)" onclick="quickCancel('${t.conf}')">✕</button>`:''}
+        </div></td>
+    </tr>`).join('');
+    let pHtml=`<div class="pagination__info">Showing ${filtered.length?start+1:0}-${Math.min(start+TRIPS_PER_PAGE,filtered.length)} of ${filtered.length}</div><div class="pagination__btns">`;
+    const tp=totalPages;
+    pHtml+=`<button class="pagination__btn" onclick="tripPage=1;renderTripsTable()" ${tripPage<=1?'disabled':''}>«</button>`;
+    pHtml+=`<button class="pagination__btn" onclick="tripPage--;renderTripsTable()" ${tripPage<=1?'disabled':''}>‹</button>`;
+    for(let i=1;i<=tp;i++){pHtml+=`<button class="pagination__btn${i===tripPage?' active':''}" onclick="tripPage=${i};renderTripsTable()">${i}</button>`;}
+    pHtml+=`<button class="pagination__btn" onclick="tripPage++;renderTripsTable()" ${tripPage>=tp?'disabled':''}>›</button>`;
+    pHtml+=`<button class="pagination__btn" onclick="tripPage=${tp};renderTripsTable()" ${tripPage>=tp?'disabled':''}>»</button></div>`;
+    document.getElementById('tripsPagination').innerHTML=pHtml;
+}
+
+function renderTripCharts(){
+    renderDriverWorkload();
+}
+
+// === MONTHLY VIEW ===
+function renderTripMonthly(){
+    const el=document.getElementById('tripMonthGrid');
+    const filtered=getFilteredTrips();
+    const year=tripViewDate.getFullYear(),month=tripViewDate.getMonth();
+    const firstDay=new Date(year,month,1);
+    const lastDay=new Date(year,month+1,0);
+    const startDay=firstDay.getDay(); // 0=Sun
+    const daysInMonth=lastDay.getDate();
+    const today=NOW.toDateString();
+
+    const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    let html=dayNames.map(d=>`<div class="month-grid__header">${d}</div>`).join('');
+
+    // Previous month padding
+    const prevMonth=new Date(year,month,0);
+    for(let i=startDay-1;i>=0;i--){
+        const d=prevMonth.getDate()-i;
+        html+=`<div class="month-grid__day month-grid__day--other"><div class="month-grid__daynum">${d}</div></div>`;
+    }
+
+    // Current month days
+    for(let d=1;d<=daysInMonth;d++){
+        const date=new Date(year,month,d);
+        const dateStr=date.toDateString();
+        const isToday=dateStr===today;
+        const dayTrips=filtered.filter(t=>t.pickup_dt.toDateString()===dateStr);
+        const statusColors={'Completed':'var(--green)','Confirmed':'var(--blue)','En Route':'var(--orange)','Picked Up':'var(--accent)','New':'var(--purple)','Cancelled':'var(--red)','No-show':'var(--red)'};
+
+        html+=`<div class="month-grid__day${isToday?' month-grid__day--today':''}" onclick="tripViewDate=new Date(${year},${month},${d});tripViewMode='daily';document.querySelectorAll('.trip-view-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.view==='daily')b.classList.add('active')});document.getElementById('tripViewMonthly').style.display='none';document.getElementById('tripViewDaily').style.display='block';document.getElementById('tripViewWeekly').style.display='none';document.getElementById('tripViewTable').style.display='none';renderCurrentTripView();">`;
+        html+=`<div class="month-grid__daynum">${d}</div>`;
+
+        const show=dayTrips.slice(0,3);
+        show.forEach(t=>{
+            const col=statusColors[t.status]||'var(--blue)';
+            html+=`<div class="month-grid__trip" style="background:${col}15;border-left-color:${col}" onclick="event.stopPropagation();expandedConf='${t.conf}';tripViewDate=new Date(${year},${month},${d});tripViewMode='daily';document.querySelectorAll('.trip-view-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.view==='daily')b.classList.add('active')});document.getElementById('tripViewMonthly').style.display='none';document.getElementById('tripViewDaily').style.display='block';document.getElementById('tripViewWeekly').style.display='none';document.getElementById('tripViewTable').style.display='none';renderCurrentTripView();">${fT(t.pickup_dt)} ${t.passenger.split(' ')[0]}</div>`;
+        });
+        if(dayTrips.length>3){
+            html+=`<div class="month-grid__more">+${dayTrips.length-3} more</div>`;
+        }
+        html+=`</div>`;
+    }
+
+    // Next month padding
+    const totalCells=startDay+daysInMonth;
+    const remaining=totalCells%7===0?0:7-(totalCells%7);
+    for(let d=1;d<=remaining;d++){
+        html+=`<div class="month-grid__day month-grid__day--other"><div class="month-grid__daynum">${d}</div></div>`;
+    }
+
+    el.innerHTML=html;
+}
+
+// === DRIVER WORKLOAD WIDGET ===
+let workloadRange='today';
+
+function renderDriverWorkload(){
+    const el=document.getElementById('driverWorkloadWidget');
+    const maxTrips=Math.max(...DRIVERS.map(d=>{
+        return TRIPS.filter(t=>{
+            if(t.driver_id!==d.id||t.status==='Cancelled')return false;
+            if(workloadRange==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+            const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;
+        }).length;
+    }),1);
+
+    el.innerHTML=DRIVERS.map(d=>{
+        const trips=TRIPS.filter(t=>{
+            if(t.driver_id!==d.id||t.status==='Cancelled')return false;
+            if(workloadRange==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+            const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;
+        });
+        const count=trips.length;
+        const revenue=trips.reduce((s,t)=>s+t.total,0);
+        const pct=Math.max((count/maxTrips)*100,count>0?8:0);
+        const barColor=d.status==='Available'?'var(--green)':d.status==='On Trip'?'var(--orange)':'var(--border-light)';
+        const statusBg=d.status==='Available'?'var(--green-bg)':d.status==='On Trip'?'var(--orange-bg)':'rgba(100,116,139,0.1)';
+        const statusCol=d.status==='Available'?'var(--green)':d.status==='On Trip'?'var(--orange)':'#94a3b8';
+
+        return `<div class="workload-row">
+            <div class="workload-name">${d.name}</div>
+            <div class="workload-status" style="background:${statusBg};color:${statusCol}">${d.status}</div>
+            <div class="workload-bar-wrap">
+                <div class="workload-bar" style="width:${pct}%;background:${barColor}">${count>0?count:''}</div>
+            </div>
+            <div class="workload-stats"><div><span>${count}</span> trips</div><div><span>$${revenue}</span> rev</div></div>
+        </div>`;
+    }).join('');
+}
+
+document.querySelectorAll('.workload-range').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.workload-range').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        workloadRange=btn.dataset.wl;
+        renderDriverWorkload();
+    });
+});
+
+// === VIEW SWITCHING ===
+function renderCurrentTripView(){
+    updateDateLabel();
+    const showNav=tripViewMode!=='table';
+    document.getElementById('tripDateNav').style.display=showNav?'flex':'none';
+    if(tripViewMode==='daily')renderTripDaily();
+    else if(tripViewMode==='weekly')renderTripWeekly();
+    else if(tripViewMode==='monthly')renderTripMonthly();
+    else renderTripsTable();
+}
+
+function renderTripsTab(){
+    renderCurrentTripView();
+    renderTripCharts();
+}
+
+// View toggle buttons
+document.querySelectorAll('.trip-view-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.trip-view-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        tripViewMode=btn.dataset.view;
+        expandedConf=null;
+        document.getElementById('tripViewDaily').style.display=tripViewMode==='daily'?'block':'none';
+        document.getElementById('tripViewWeekly').style.display=tripViewMode==='weekly'?'block':'none';
+        document.getElementById('tripViewMonthly').style.display=tripViewMode==='monthly'?'block':'none';
+        document.getElementById('tripViewTable').style.display=tripViewMode==='table'?'block':'none';
+        renderCurrentTripView();
+    });
+});
+
+// Filters
+document.getElementById('tripSearch').addEventListener('input',e=>{tripSearchVal=e.target.value;tripPage=1;renderCurrentTripView();});
+document.getElementById('tripStatusFilter').addEventListener('change',e=>{tripStatusVal=e.target.value;tripPage=1;renderCurrentTripView();});
+document.getElementById('tripServiceFilter').addEventListener('change',e=>{tripServiceVal=e.target.value;tripPage=1;renderCurrentTripView();});
+document.getElementById('tripDriverFilter').addEventListener('change',e=>{tripDriverVal=e.target.value;tripPage=1;renderCurrentTripView();});
+document.getElementById('tripPaymentFilter').addEventListener('change',e=>{tripPaymentVal=e.target.value;tripPage=1;renderCurrentTripView();});
+document.getElementById('tripUnassignedOnly').addEventListener('click',function(){tripUnassignedVal=!tripUnassignedVal;this.classList.toggle('active');tripPage=1;renderCurrentTripView();});
+
+// Sort (table only)
+document.querySelectorAll('[data-sort]').forEach(th=>{
+    th.addEventListener('click',()=>{
+        const key=th.dataset.sort;
+        if(tripSortKey===key)tripSortDir=tripSortDir==='asc'?'desc':'asc';
+        else{tripSortKey=key;tripSortDir='asc';}
+        document.querySelectorAll('[data-sort]').forEach(t=>t.classList.remove('sorted'));
+        th.classList.add('sorted');
+        renderTripsTable();
+    });
+});
+
+/* ================================================================
+   MODALS & ACTIONS
+   ================================================================ */
+let editingTrip=null;
+
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function openEditTrip(conf){
+    editingTrip=TRIPS.find(t=>t.conf===conf);
+    if(!editingTrip)return;
+    document.getElementById('editTripTitle').textContent=`Edit ${conf}`;
+    // Populate all fields
+    document.getElementById('editPassenger').value=editingTrip.passenger||'';
+    document.getElementById('editPhone').value=editingTrip.phone||'';
+    document.getElementById('editService').value=editingTrip.service;
+    document.getElementById('editClient').value=editingTrip.client||'';
+    // DateTime
+    const dt=editingTrip.pickup_dt;
+    const pad=n=>String(n).padStart(2,'0');
+    document.getElementById('editPickupDt').value=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    document.getElementById('editPickupLoc').value=editingTrip.pickup_loc||'';
+    document.getElementById('editDropoffLoc').value=editingTrip.dropoff_loc||'';
+    document.getElementById('editTripStatus').value=editingTrip.status;
+    document.getElementById('editPayment').value=editingTrip.payment;
+    document.getElementById('editTotal').value=editingTrip.total||0;
+    document.getElementById('editFlight').value=editingTrip.flight||'';
+    document.getElementById('editTripNote').value=editingTrip.notes||'';
+    // Driver select
+    const ds=document.getElementById('editTripDriver');
+    ds.innerHTML='<option value="">Unassigned</option>';
+    DRIVERS.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name;if(editingTrip.driver_id===d.id)o.selected=true;ds.appendChild(o);});
+    // Vehicle select
+    const vs=document.getElementById('editTripVehicle');
+    vs.innerHTML='<option value="">None</option>';
+    VEHICLES.forEach(v=>{const o=document.createElement('option');o.value=v.id;o.textContent=v.name;if(editingTrip.vehicle_id===v.id)o.selected=true;vs.appendChild(o);});
+    openModal('editTripModal');
+}
+
+function saveTrip(){
+    if(!editingTrip)return;
+    editingTrip.passenger=document.getElementById('editPassenger').value;
+    editingTrip.phone=document.getElementById('editPhone').value;
+    editingTrip.service=document.getElementById('editService').value;
+    editingTrip.client=document.getElementById('editClient').value;
+    const dtVal=document.getElementById('editPickupDt').value;
+    if(dtVal)editingTrip.pickup_dt=new Date(dtVal);
+    editingTrip.pickup_loc=document.getElementById('editPickupLoc').value;
+    editingTrip.dropoff_loc=document.getElementById('editDropoffLoc').value;
+    editingTrip.status=document.getElementById('editTripStatus').value;
+    editingTrip.payment=document.getElementById('editPayment').value;
+    editingTrip.total=parseInt(document.getElementById('editTotal').value)||0;
+    editingTrip.flight=document.getElementById('editFlight').value;
+    editingTrip.notes=document.getElementById('editTripNote').value;
+    const dv=document.getElementById('editTripDriver').value;
+    editingTrip.driver_id=dv?parseInt(dv):null;
+    const vv=document.getElementById('editTripVehicle').value;
+    editingTrip.vehicle_id=vv?parseInt(vv):null;
+    closeModal('editTripModal');
+    refreshAll();
+    showToast(`${editingTrip.conf} updated`);
+}
+
+function confirmCancelTrip(){
+    if(!editingTrip)return;
+    document.getElementById('cancelTripConf').textContent=editingTrip.conf+' — '+editingTrip.passenger;
+    openModal('cancelConfirmModal');
+}
+
+function executeCancelTrip(){
+    if(!editingTrip)return;
+    editingTrip.status='Cancelled';
+    editingTrip.driver_id=null;
+    editingTrip.vehicle_id=null;
+    closeModal('cancelConfirmModal');
+    closeModal('editTripModal');
+    refreshAll();
+    showToast(`${editingTrip.conf} cancelled`,'red');
+}
+
+function quickStatus(conf,newStatus){
+    const t=TRIPS.find(x=>x.conf===conf);
+    if(t){
+        t.status=newStatus;
+        refreshAll();
+        showToast(`${conf} → ${newStatus}`);
+    }
+}
+
+function openNewTripModal(){
+    document.getElementById('newPassenger').value='';
+    document.getElementById('newPhone').value='';
+    document.getElementById('newPickupLoc').value='';
+    document.getElementById('newDropoffLoc').value='';
+    document.getElementById('newTotal').value='';
+    document.getElementById('newNotes').value='';
+    openModal('newTripModal');
+}
+
+function createTrip(){
+    const num=TRIPS.length+1;
+    const conf=`WV-${1000+num}`;
+    const dt=document.getElementById('newPickupDt').value;
+    TRIPS.push({
+        conf,pickup_dt:dt?new Date(dt):mt(2),
+        pickup_loc:document.getElementById('newPickupLoc').value||'TBD',
+        dropoff_loc:document.getElementById('newDropoffLoc').value||'TBD',
+        passenger:document.getElementById('newPassenger').value||'New Passenger',
+        phone:document.getElementById('newPhone').value||'',
+        service:document.getElementById('newService').value,
+        driver_id:null,vehicle_id:null,status:'New',
+        payment:'Unpaid',total:parseInt(document.getElementById('newTotal').value)||0,
+        notes:document.getElementById('newNotes').value,client:'Direct',flight:''
+    });
+    closeModal('newTripModal');
+    refreshAll();
+    showToast(`${conf} created`);
+}
+
+function quickCancel(conf){
+    editingTrip=TRIPS.find(x=>x.conf===conf);
+    if(!editingTrip)return;
+    document.getElementById('cancelTripConf').textContent=conf+' — '+editingTrip.passenger;
+    openModal('cancelConfirmModal');
+}
+
+// Refresh all visible tabs
+function refreshAll(){
+    renderOverview();
+    renderTripsTab();
+    // Only re-render other tabs if they've been opened
+    if(document.getElementById('tab-drivers').classList.contains('active'))renderDriversTab();
+    if(document.getElementById('tab-fleet').classList.contains('active'))renderFleetTab();
+    if(document.getElementById('tab-alerts').classList.contains('active'))renderAlertsTab();
+}
+
+// Toast notification
+function showToast(msg,color){
+    const t=document.createElement('div');
+    t.style.cssText=`position:fixed;bottom:24px;right:24px;background:${color==='red'?'var(--red-bg)':'var(--green-bg)'};color:${color==='red'?'var(--red)':'var(--green)'};border:1px solid ${color==='red'?'var(--red-border)':'var(--green-border)'};padding:10px 20px;border-radius:var(--radius);font-size:12px;font-weight:600;z-index:300;animation:fadeIn .3s ease;font-family:var(--font-body);`;
+    t.textContent=msg;
+    document.body.appendChild(t);
+    setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},2500);
+}
+
+// CSV Export
+function exportCSV(type){
+    let csv='';
+    if(type==='pickups'){
+        csv='Confirmation,Pickup Time,Pickup Location,Dropoff,Passenger,Phone,Service,Driver,Vehicle,Status,Payment,Total\n';
+        TRIPS.filter(t=>!['Completed','Cancelled'].includes(t.status)).forEach(t=>{csv+=`${t.conf},${t.pickup_dt.toISOString()},${t.pickup_loc},${t.dropoff_loc},${t.passenger},${t.phone},${t.service},${dNtext(t.driver_id)},${vNtext(t.vehicle_id)},${t.status},${t.payment},${t.total}\n`;});
+    } else if(type==='trips'){
+        csv='Confirmation,Status,Pickup Time,Pickup Location,Dropoff,Service,Passenger,Phone,Client,Driver,Vehicle,Total,Payment,Notes\n';
+        getFilteredTrips().forEach(t=>{csv+=`${t.conf},${t.status},${t.pickup_dt.toISOString()},${t.pickup_loc},${t.dropoff_loc},${t.service},${t.passenger},${t.phone},${t.client||''},${dNtext(t.driver_id)},${vNtext(t.vehicle_id)},${t.total},${t.payment},"${t.notes||''}"\n`;});
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`williams-vip-${type}-${TODAY}.csv`;a.click();
+}
+
+// Click outside modal to close
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');});});
+
+/* ================================================================
+   TAB C — DRIVERS
+   ================================================================ */
+let drvStatusFilter='',drvHasTripsFilter=false,editingDriverId=null;
+
+function getDriverTrips(driverId,dateFilter){
+    return TRIPS.filter(t=>{
+        if(t.driver_id!==driverId)return false;
+        if(t.status==='Cancelled')return false;
+        if(dateFilter==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+        if(dateFilter==='week'){const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;}
+        return true;
+    });
+}
+
+function getNextTrip(driverId){
+    const upcoming=TRIPS.filter(t=>t.driver_id===driverId&&t.pickup_dt>=NOW&&!['Completed','Cancelled'].includes(t.status))
+        .sort((a,b)=>a.pickup_dt-b.pickup_dt);
+    return upcoming[0]||null;
+}
+
+function getCurrentTrip(driverId){
+    return TRIPS.find(t=>t.driver_id===driverId&&(t.status==='En Route'||t.status==='Picked Up'))||null;
+}
+
+function renderDriversTab(){
+    // KPIs
+    const avail=DRIVERS.filter(d=>d.status==='Available').length;
+    const onTrip=DRIVERS.filter(d=>d.status==='On Trip').length;
+    const off=DRIVERS.filter(d=>d.status==='Off Duty').length;
+    const todayAll=TRIPS.filter(t=>t.pickup_dt.toDateString()===NOW.toDateString()&&t.status!=='Cancelled').length;
+    document.getElementById('drvAvail').textContent=avail;
+    document.getElementById('drvOnTrip').textContent=onTrip;
+    document.getElementById('drvOff').textContent=off;
+    document.getElementById('drvTripsToday').textContent=todayAll;
+
+    // Filter drivers
+    let filtered=[...DRIVERS];
+    if(drvStatusFilter)filtered=filtered.filter(d=>d.status===drvStatusFilter);
+    if(drvHasTripsFilter)filtered=filtered.filter(d=>getNextTrip(d.id)!==null);
+
+    document.getElementById('drvCount').textContent=filtered.length;
+
+    // Table
+    document.getElementById('driversTableBody').innerHTML=filtered.map(d=>{
+        const current=getCurrentTrip(d.id);
+        const next=getNextTrip(d.id);
+        const todayCount=getDriverTrips(d.id,'today').length;
+        const weekCount=getDriverTrips(d.id,'week').length;
+        let tripInfo='<span style="color:var(--text-muted)">No trips</span>';
+        if(current){
+            tripInfo=`<span style="color:var(--orange);font-weight:600;font-size:11px">NOW:</span> <span class="mono" style="font-size:10px">${current.conf}</span> ${current.passenger}`;
+        } else if(next){
+            tripInfo=`<span style="color:var(--blue);font-size:11px">NEXT:</span> <span class="mono" style="font-size:10px">${next.conf}</span> ${fT(next.pickup_dt)}`;
+        }
+        return `<tr>
+            <td class="primary" style="font-weight:600;">${d.name}</td>
+            <td class="mono" style="font-size:11px">${d.phone}</td>
+            <td>${pill(d.status)}</td>
+            <td>${tripInfo}</td>
+            <td style="text-align:center;font-weight:600;">${todayCount}</td>
+            <td style="text-align:center;">${weekCount}</td>
+            <td><div class="row-actions">
+                <button class="row-action" onclick="openDrvStatus(${d.id})">Status</button>
+                <button class="row-action" onclick="viewDriverSchedule(${d.id})">Schedule</button>
+            </div></td>
+        </tr>`;
+    }).join('');
+
+    // Charts
+    renderDriverCharts();
+    renderOnCallTable();
+}
+
+let drvChartRange='today';
+
+function renderDriverCharts(){
+    const el=document.getElementById('drvBarGraph');
+    const maxTrips=Math.max(...DRIVERS.map(d=>{
+        return TRIPS.filter(t=>{
+            if(t.driver_id!==d.id||t.status==='Cancelled')return false;
+            if(drvChartRange==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+            const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;
+        }).length;
+    }),1);
+
+    el.innerHTML=DRIVERS.map(d=>{
+        const trips=TRIPS.filter(t=>{
+            if(t.driver_id!==d.id||t.status==='Cancelled')return false;
+            if(drvChartRange==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+            const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;
+        });
+        const count=trips.length;
+        const revenue=trips.reduce((s,t)=>s+t.total,0);
+        const pct=Math.max((count/maxTrips)*100,count>0?6:0);
+        const barColor=d.status==='Available'?'var(--green)':d.status==='On Trip'?'var(--accent)':'var(--border-light)';
+        const statusCol=d.status==='Available'?'var(--green)':d.status==='On Trip'?'var(--orange)':'var(--text-muted)';
+
+        return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:80px;font-size:12px;font-weight:600;color:var(--text-primary);flex-shrink:0;text-align:right;">${d.name}</div>
+            <div style="width:8px;height:8px;border-radius:50%;background:${statusCol};flex-shrink:0;"></div>
+            <div style="flex:1;height:24px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:${barColor};border-radius:4px;transition:width .5s ease;min-width:${count>0?'2px':'0'}"></div>
+            </div>
+            <div style="width:30px;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--text-primary);text-align:center;">${count}</div>
+            <div style="width:60px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-align:right;">$${revenue}</div>
+        </div>`;
+    }).join('');
+}
+
+document.querySelectorAll('.drv-chart-range').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.drv-chart-range').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        drvChartRange=btn.dataset.dr;
+        renderDriverCharts();
+    });
+});
+
+function viewDriverSchedule(driverId){
+    const d=DRIVERS.find(x=>x.id===driverId);
+    if(!d)return;
+    document.getElementById('driverScheduleTitle').textContent=`${d.name} — Schedule`;
+    const trips=TRIPS.filter(t=>t.driver_id===driverId&&t.status!=='Cancelled').sort((a,b)=>a.pickup_dt-b.pickup_dt);
+    document.getElementById('driverScheduleBody').innerHTML=trips.map(t=>`<tr>
+        <td class="mono primary">${t.conf}</td>
+        <td class="mono">${fDT(t.pickup_dt)}</td>
+        <td class="primary">${t.pickup_loc}</td>
+        <td>${t.dropoff_loc}</td>
+        <td>${t.passenger}</td>
+        <td>${pill(t.status)}</td>
+    </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted)">No trips assigned</td></tr>';
+    document.getElementById('driverSchedulePanel').style.display='block';
+    document.getElementById('driverSchedulePanel').scrollIntoView({behavior:'smooth'});
+}
+
+function openDrvStatus(id){
+    editingDriverId=id;
+    const d=DRIVERS.find(x=>x.id===id);
+    document.getElementById('drvStatusTitle').textContent=`Update ${d.name}`;
+    document.getElementById('drvNewStatus').value=d.status;
+    openModal('drvStatusModal');
+}
+
+function saveDrvStatus(){
+    const d=DRIVERS.find(x=>x.id===editingDriverId);
+    if(d){d.status=document.getElementById('drvNewStatus').value;}
+    closeModal('drvStatusModal');
+    renderDriversTab();
+    renderOverview();
+}
+
+function addDriver(){
+    const name=document.getElementById('newDriverName').value;
+    const phone=document.getElementById('newDriverPhone').value;
+    const status=document.getElementById('newDriverStatus').value;
+    if(!name)return;
+    const newId=Math.max(...DRIVERS.map(d=>d.id))+1;
+    DRIVERS.push({id:newId,name,phone:phone||'—',status});
+    closeModal('addDriverModal');
+    renderDriversTab();
+    // Update driver filter in Trips tab
+    const sel=document.getElementById('tripDriverFilter');
+    const o=document.createElement('option');o.value=newId;o.textContent=name;sel.appendChild(o);
+}
+
+// Driver filter events
+document.getElementById('drvStatusFilter').addEventListener('change',e=>{drvStatusFilter=e.target.value;renderDriversTab();});
+document.getElementById('drvHasTrips').addEventListener('click',function(){drvHasTripsFilter=!drvHasTripsFilter;this.classList.toggle('active');renderDriversTab();});
+
+/* ================================================================
+   TAB E — ALERTS / TASKS
+   ================================================================ */
+let alertPriorityFilter='',alertTypeFilter='',alertStatusFilter='',alertAssignFilter='';
+let editingAlertId=null;
+
+function populateAlertAssignFilters(){
+    const names=['Sharnia W.','Marcus T.','Devon R.','Jamal K.'];
+    ['alertAssignFilter','newAlertAssign','editAlertAssign'].forEach(id=>{
+        const sel=document.getElementById(id);
+        if(!sel)return;
+        const existing=sel.querySelectorAll('option');
+        if(existing.length>1)return;
+        names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+    });
+}
+
+function getFilteredAlerts(){
+    let f=[...ALERTS];
+    if(alertPriorityFilter)f=f.filter(a=>a.priority===alertPriorityFilter);
+    if(alertTypeFilter)f=f.filter(a=>a.type===alertTypeFilter);
+    if(alertStatusFilter)f=f.filter(a=>a.status===alertStatusFilter);
+    else f=f.filter(a=>a.status!=='Resolved'); // default hide resolved
+    if(alertAssignFilter)f=f.filter(a=>a.assignedTo===alertAssignFilter);
+    f.sort((a,b)=>{
+        const pOrder={High:0,Med:1,Low:2};
+        if(pOrder[a.priority]!==pOrder[b.priority])return pOrder[a.priority]-pOrder[b.priority];
+        return b.created-a.created;
+    });
+    return f;
+}
+
+function renderAlertsTab(){
+    populateAlertAssignFilters();
+    // KPIs
+    const open=ALERTS.filter(a=>a.status!=='Resolved');
+    document.getElementById('alertHigh').textContent=open.filter(a=>a.priority==='High').length;
+    document.getElementById('alertMed').textContent=open.filter(a=>a.priority==='Med').length;
+    document.getElementById('alertLow').textContent=open.filter(a=>a.priority==='Low').length;
+    document.getElementById('alertResolved').textContent=ALERTS.filter(a=>a.status==='Resolved'&&a.resolvedAt&&a.resolvedAt.toDateString()===NOW.toDateString()).length;
+
+    const filtered=getFilteredAlerts();
+    document.getElementById('alertCount').textContent=filtered.length;
+
+    document.getElementById('alertsTableBody').innerHTML=filtered.map(a=>`<tr>
+        <td>${pill(a.priority)}</td>
+        <td style="font-size:11px;font-weight:500">${a.type}</td>
+        <td class="mono" style="color:var(--accent);font-size:11px;cursor:pointer">${a.related}</td>
+        <td>${pill(a.status)}</td>
+        <td style="font-size:11px">${a.assignedTo||'<span style="color:var(--text-muted)">—</span>'}</td>
+        <td class="mono" style="font-size:10px">${fDT(a.created)}</td>
+        <td><div class="row-actions">
+            ${a.status==='Open'?`<button class="row-action row-action--status" onclick="quickResolve(${a.id})">✓ Resolve</button>`:''}
+            ${a.status==='Resolved'?`<button class="row-action" onclick="reopenAlert(${a.id})">Reopen</button>`:''}
+            ${a.status==='Open'?`<button class="row-action" onclick="quickProgressAlert(${a.id})">In Progress</button>`:''}
+            <button class="row-action" onclick="openEditAlert(${a.id})">Edit</button>
+        </div></td>
+    </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--green)">No open tasks — all clear ✓</td></tr>';
+
+    renderAlertCharts();
+}
+
+function renderAlertCharts(){
+    // By type horizontal bars
+    const open=ALERTS.filter(a=>a.status!=='Resolved');
+    const typeCounts={};open.forEach(a=>{typeCounts[a.type]=(typeCounts[a.type]||0)+1;});
+    const typeEntries=Object.entries(typeCounts).sort((a,b)=>b[1]-a[1]);
+    const typeMax=Math.max(...typeEntries.map(e=>e[1]),1);
+    const typeColors={'Unassigned Trip':'var(--red)','Late Pickup Risk':'var(--orange)','Driver Conflict':'var(--red)','Vehicle Conflict':'var(--orange)','Payment Issue':'var(--accent)','Missing Details':'var(--purple)','Maintenance Due':'var(--blue)','Compliance':'var(--cyan)'};
+    document.getElementById('alertsByTypeChart').innerHTML=typeEntries.map(([t,c])=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <div style="width:110px;font-size:10px;color:var(--text-secondary);text-align:right;flex-shrink:0;">${t}</div>
+        <div style="flex:1;height:20px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;">
+            <div style="height:100%;width:${(c/typeMax)*100}%;background:${typeColors[t]||'var(--blue)'};border-radius:4px;transition:width .5s;"></div>
+        </div>
+        <div style="width:20px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-primary);text-align:center;">${c}</div>
+    </div>`).join('')||'<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px">No open tasks</div>';
+
+    // Priority donut
+    const priCounts={};open.forEach(a=>{priCounts[a.priority]=(priCounts[a.priority]||0)+1;});
+    const priColors={'High':'#ef4444','Med':'#f59e0b','Low':'#94a3b8'};
+    const priEntries=Object.entries(priCounts);
+    const priTotal=priEntries.reduce((s,e)=>s+e[1],0)||1;
+    const cv=document.getElementById('alertDonutChart'),ctx=cv.getContext('2d'),cx=70,cy=70,r=55,inner=35;
+    let ang=-Math.PI/2;ctx.clearRect(0,0,140,140);
+    if(priEntries.length){
+        priEntries.forEach(([p,cnt])=>{const sl=(cnt/priTotal)*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,ang,ang+sl);ctx.arc(cx,cy,inner,ang+sl,ang,true);ctx.closePath();ctx.fillStyle=priColors[p]||'#556677';ctx.fill();ang+=sl;});
+    }else{
+        ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.arc(cx,cy,inner,Math.PI*2,0,true);ctx.closePath();ctx.fillStyle='#1e2630';ctx.fill();
+    }
+    ctx.fillStyle='#e8ecf1';ctx.font='bold 22px DM Sans';ctx.textAlign='center';ctx.fillText(priEntries.reduce((s,e)=>s+e[1],0),cx,cy+2);
+    ctx.fillStyle='#556677';ctx.font='10px DM Sans';ctx.fillText('open',cx,cy+14);
+    document.getElementById('alertDonutLegend').innerHTML=priEntries.map(([p,cnt])=>`<div class="donut-legend-item"><span class="swatch" style="background:${priColors[p]||'#556677'}"></span>${p==='Med'?'Medium':p}<span class="val">${cnt}</span></div>`).join('');
+}
+
+function quickResolve(id){
+    const a=ALERTS.find(x=>x.id===id);if(!a)return;
+    a.status='Resolved';a.resolvedAt=new Date();
+    renderAlertsTab();renderOverview();
+    showToast('Task resolved');
+}
+
+function reopenAlert(id){
+    const a=ALERTS.find(x=>x.id===id);if(!a)return;
+    a.status='Open';a.resolvedAt=null;
+    renderAlertsTab();renderOverview();
+    showToast('Task reopened','red');
+}
+
+function quickProgressAlert(id){
+    const a=ALERTS.find(x=>x.id===id);if(!a)return;
+    a.status='In Progress';
+    renderAlertsTab();renderOverview();
+    showToast('Task in progress');
+}
+
+function openEditAlert(id){
+    const a=ALERTS.find(x=>x.id===id);if(!a)return;
+    editingAlertId=id;
+    document.getElementById('editAlertTitle').textContent=`Edit — ${a.type} (${a.related})`;
+    document.getElementById('editAlertStatus').value=a.status;
+    document.getElementById('editAlertAssign').value=a.assignedTo||'';
+    document.getElementById('editAlertComment').value=a.comment||'';
+    openModal('editAlertModal');
+}
+
+function saveAlert(){
+    const a=ALERTS.find(x=>x.id===editingAlertId);if(!a)return;
+    a.status=document.getElementById('editAlertStatus').value;
+    a.assignedTo=document.getElementById('editAlertAssign').value;
+    a.comment=document.getElementById('editAlertComment').value;
+    if(a.status==='Resolved'&&!a.resolvedAt)a.resolvedAt=new Date();
+    if(a.status!=='Resolved')a.resolvedAt=null;
+    closeModal('editAlertModal');
+    renderAlertsTab();renderOverview();
+    showToast('Task updated');
+}
+
+function createAlert(){
+    const newId=ALERTS.length?Math.max(...ALERTS.map(a=>a.id))+1:1;
+    ALERTS.push({
+        id:newId,
+        priority:document.getElementById('newAlertPriority').value,
+        type:document.getElementById('newAlertType').value,
+        related:document.getElementById('newAlertRelated').value||'—',
+        status:'Open',
+        assignedTo:document.getElementById('newAlertAssign').value||'',
+        created:new Date(),
+        comment:document.getElementById('newAlertComment').value||''
+    });
+    closeModal('addAlertModal');
+    renderAlertsTab();renderOverview();
+    showToast('Task created');
+}
+
+// Alert filters
+document.getElementById('alertPriorityFilter').addEventListener('change',e=>{alertPriorityFilter=e.target.value;renderAlertsTab();});
+document.getElementById('alertTypeFilter').addEventListener('change',e=>{alertTypeFilter=e.target.value;renderAlertsTab();});
+document.getElementById('alertStatusFilter').addEventListener('change',e=>{alertStatusFilter=e.target.value;renderAlertsTab();});
+document.getElementById('alertAssignFilter').addEventListener('change',e=>{alertAssignFilter=e.target.value;renderAlertsTab();});
+
+/* ================================================================
+   TAB D — FLEET
+   ================================================================ */
+let fleetStatusFilter='',fleetClassFilter='',fleetMaintSoonFilter=false,fleetCleanFilter=false;
+let editingVehId=null,maintVehId=null,fleetChartRange='today';
+
+function getVehicleTrips(vehId,range){
+    return TRIPS.filter(t=>{
+        if(t.vehicle_id!==vehId||t.status==='Cancelled')return false;
+        if(range==='today')return t.pickup_dt.toDateString()===NOW.toDateString();
+        const weekAgo=new Date(NOW.getTime()-7*86400000);return t.pickup_dt>=weekAgo;
+    });
+}
+
+function isMaintenanceSoon(v){
+    if(v.nextServiceDate){
+        const diff=(new Date(v.nextServiceDate)-NOW)/(86400000);
+        if(diff<=30&&diff>=0)return true;
+    }
+    if(v.nextServiceMiles&&v.odometer){
+        if(v.nextServiceMiles-v.odometer<=500)return true;
+    }
+    return false;
+}
+
+function renderFleetTab(){
+    // KPIs
+    document.getElementById('fleetAvail').textContent=VEHICLES.filter(v=>v.status==='Available').length;
+    document.getElementById('fleetInService').textContent=VEHICLES.filter(v=>v.status==='In Service').length;
+    document.getElementById('fleetMaint').textContent=VEHICLES.filter(v=>v.status==='Maintenance').length;
+    document.getElementById('fleetTotal').textContent=VEHICLES.length;
+
+    // Filter
+    let filtered=[...VEHICLES];
+    if(fleetStatusFilter)filtered=filtered.filter(v=>v.status===fleetStatusFilter);
+    if(fleetClassFilter)filtered=filtered.filter(v=>v.type===fleetClassFilter);
+    if(fleetMaintSoonFilter)filtered=filtered.filter(v=>isMaintenanceSoon(v));
+    if(fleetCleanFilter)filtered=filtered.filter(v=>v.cleanStatus==='Needs Cleaning');
+
+    document.getElementById('fleetCount').textContent=filtered.length;
+
+    // Table
+    document.getElementById('fleetTableBody').innerHTML=filtered.map(v=>{
+        const maintSoon=isMaintenanceSoon(v);
+        const serviceInfo=v.nextServiceDate?new Date(v.nextServiceDate).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
+        const serviceMiles=v.nextServiceMiles?v.nextServiceMiles.toLocaleString()+' mi':'';
+        const cleanPill=v.cleanStatus==='Clean'?pill('Completed').replace('Completed','Clean'):
+            `<span class="pill pill--orange" style="cursor:pointer" onclick="event.stopPropagation();markCleaned(${v.id})">Needs Cleaning</span>`;
+        const lastClean=v.lastCleaned?fDT(v.lastCleaned):'—';
+
+        return `<tr>
+            <td class="primary" style="font-weight:600">${v.name}</td>
+            <td class="mono" style="font-size:11px;color:var(--accent)">${v.plate||'—'}</td>
+            <td style="font-size:11px">${v.make}</td>
+            <td class="mono">${v.year}</td>
+            <td>${pill(v.type)}</td>
+            <td>${pill(v.status)}</td>
+            <td><input class="inline-input" id="odo_${v.id}" value="${v.odometer}" type="number"></td>
+            <td style="font-size:11px">${maintSoon?'<span style="color:var(--red);font-weight:600">⚠ </span>':''}${serviceInfo}${serviceMiles?' / '+serviceMiles:''}</td>
+            <td>
+                <label class="toggle">
+                    <input type="checkbox" id="clean_${v.id}" ${v.cleanStatus==='Clean'?'checked':''}>
+                    <span class="toggle__track"></span>
+                    <span class="toggle__thumb"></span>
+                </label>
+                <span class="toggle__label">${v.cleanStatus==='Clean'?'Clean':'Dirty'}</span>
+            </td>
+            <td><div class="row-actions">
+                <button class="row-action row-action--update" onclick="quickUpdateVehicle(${v.id})">Update</button>
+                <button class="row-action" onclick="openEditVehicle(${v.id})">Edit</button>
+                <button class="row-action" onclick="openLogMaint(${v.id})">Service</button>
+                <button class="row-action" onclick="viewMaintLog(${v.id})">History</button>
+            </div></td>
+        </tr>`;
+    }).join('');
+
+    renderFleetCharts();
+}
+
+function renderFleetCharts(){
+    // Trips per vehicle bar
+    const maxT=Math.max(...VEHICLES.map(v=>getVehicleTrips(v.id,fleetChartRange).length),1);
+    document.getElementById('fleetTripsChart').innerHTML=VEHICLES.map(v=>{
+        const trips=getVehicleTrips(v.id,fleetChartRange);
+        const count=trips.length;
+        const pct=Math.max((count/maxT)*100,count>0?6:0);
+        const barColor=v.status==='Available'?'var(--green)':v.status==='In Service'?'var(--accent)':v.status==='Maintenance'?'var(--red)':'var(--border-light)';
+        return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:100px;font-size:11px;font-weight:600;color:var(--text-primary);flex-shrink:0;text-align:right;">${v.name}</div>
+            <div style="flex:1;height:22px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:${barColor};border-radius:4px;transition:width .5s ease;min-width:${count>0?'2px':'0'}"></div>
+            </div>
+            <div style="width:25px;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-primary);text-align:center;">${count}</div>
+        </div>`;
+    }).join('');
+
+    // Fleet status donut
+    const statuses={};VEHICLES.forEach(v=>{statuses[v.status]=(statuses[v.status]||0)+1;});
+    const colors={'Available':'#22c55e','In Service':'#c9a84c','Maintenance':'#ef4444','Hold':'#94a3b8'};
+    const entries=Object.entries(statuses),total=entries.reduce((s,e)=>s+e[1],0);
+    const cv=document.getElementById('fleetDonutChart'),ctx=cv.getContext('2d'),cx=70,cy=70,r=55,inner=35;
+    let ang=-Math.PI/2;ctx.clearRect(0,0,140,140);
+    entries.forEach(([st,cnt])=>{const sl=(cnt/total)*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,ang,ang+sl);ctx.arc(cx,cy,inner,ang+sl,ang,true);ctx.closePath();ctx.fillStyle=colors[st]||'#556677';ctx.fill();ang+=sl;});
+    ctx.fillStyle='#e8ecf1';ctx.font='bold 22px DM Sans';ctx.textAlign='center';ctx.fillText(total,cx,cy+2);
+    ctx.fillStyle='#556677';ctx.font='10px DM Sans';ctx.fillText('vehicles',cx,cy+14);
+    document.getElementById('fleetDonutLegend').innerHTML=entries.map(([st,cnt])=>`<div class="donut-legend-item"><span class="swatch" style="background:${colors[st]||'#556677'}"></span>${st}<span class="val">${cnt}</span></div>`).join('');
+}
+
+function openEditVehicle(id){
+    const v=VEHICLES.find(x=>x.id===id);if(!v)return;
+    editingVehId=id;
+    document.getElementById('editVehTitle').textContent=`Edit ${v.name}`;
+    document.getElementById('editVehName').value=v.name;
+    document.getElementById('editVehMake').value=v.make;
+    document.getElementById('editVehYear').value=v.year;
+    document.getElementById('editVehClass').value=v.type;
+    document.getElementById('editVehPlate').value=v.plate||'';
+    document.getElementById('editVehStatus').value=v.status;
+    document.getElementById('editVehLoc').value=v.location;
+    document.getElementById('editVehOdo').value=v.odometer;
+    document.getElementById('editVehClean').value=v.cleanStatus;
+    document.getElementById('editVehServiceDate').value=v.nextServiceDate||'';
+    document.getElementById('editVehServiceMiles').value=v.nextServiceMiles||'';
+    openModal('editVehicleModal');
+}
+
+function saveVehicle(){
+    const v=VEHICLES.find(x=>x.id===editingVehId);if(!v)return;
+    v.name=document.getElementById('editVehName').value;
+    v.make=document.getElementById('editVehMake').value;
+    v.year=parseInt(document.getElementById('editVehYear').value)||v.year;
+    v.type=document.getElementById('editVehClass').value;
+    v.plate=document.getElementById('editVehPlate').value;
+    v.status=document.getElementById('editVehStatus').value;
+    v.location=document.getElementById('editVehLoc').value;
+    v.odometer=parseInt(document.getElementById('editVehOdo').value)||v.odometer;
+    v.cleanStatus=document.getElementById('editVehClean').value;
+    if(v.cleanStatus==='Clean')v.lastCleaned=new Date();
+    v.nextServiceDate=document.getElementById('editVehServiceDate').value;
+    v.nextServiceMiles=parseInt(document.getElementById('editVehServiceMiles').value)||v.nextServiceMiles;
+    closeModal('editVehicleModal');
+    renderFleetTab();
+    refreshAll();
+    showToast(`${v.name} updated`);
+}
+
+function markCleaned(id){
+    const v=VEHICLES.find(x=>x.id===id);if(!v)return;
+    v.cleanStatus='Clean';
+    v.lastCleaned=new Date();
+    renderFleetTab();
+    showToast(`${v.name} marked clean`);
+}
+
+function quickUpdateVehicle(id){
+    const v=VEHICLES.find(x=>x.id===id);if(!v)return;
+    const newOdo=parseInt(document.getElementById('odo_'+id).value);
+    const isClean=document.getElementById('clean_'+id).checked;
+    if(newOdo&&newOdo!==v.odometer)v.odometer=newOdo;
+    const newClean=isClean?'Clean':'Needs Cleaning';
+    if(newClean!==v.cleanStatus){
+        v.cleanStatus=newClean;
+        if(isClean)v.lastCleaned=new Date();
+    }
+    renderFleetTab();
+    showToast(`${v.name} updated`);
+}
+
+function openLogMaint(id){
+    const v=VEHICLES.find(x=>x.id===id);if(!v)return;
+    maintVehId=id;
+    document.getElementById('logMaintTitle').textContent=`Log Maintenance — ${v.name}`;
+    document.getElementById('maintOdo').value=v.odometer;
+    document.getElementById('maintDesc').value='';
+    document.getElementById('maintCost').value='';
+    openModal('logMaintModal');
+}
+
+function saveMaintLog(){
+    const v=VEHICLES.find(x=>x.id===maintVehId);if(!v)return;
+    const odo=parseInt(document.getElementById('maintOdo').value)||v.odometer;
+    MAINT_LOGS.push({
+        vehicleId:maintVehId,
+        date:NOW.toISOString().split('T')[0],
+        type:document.getElementById('maintType').value,
+        desc:document.getElementById('maintDesc').value,
+        odometer:odo,
+        cost:parseInt(document.getElementById('maintCost').value)||0
+    });
+    v.odometer=odo;
+    closeModal('logMaintModal');
+    renderFleetTab();
+    showToast(`Maintenance logged for ${v.name}`);
+}
+
+function viewMaintLog(id){
+    const v=VEHICLES.find(x=>x.id===id);if(!v)return;
+    document.getElementById('maintLogTitle').textContent=`${v.name} — Maintenance History`;
+    const logs=MAINT_LOGS.filter(l=>l.vehicleId===id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    document.getElementById('maintLogBody').innerHTML=logs.map(l=>`<tr>
+        <td class="mono">${new Date(l.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td>
+        <td>${pill(l.type==='Full Service'?'Completed':l.type==='Repair'?'High':l.type)}</td>
+        <td style="font-size:11px;white-space:normal;max-width:250px;">${l.desc}</td>
+        <td class="mono">${l.odometer.toLocaleString()}</td>
+        <td class="mono">$${l.cost}</td>
+    </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text-muted)">No maintenance records</td></tr>';
+    document.getElementById('maintLogPanel').style.display='block';
+    document.getElementById('maintLogPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function confirmDeleteVehicle(){
+    const v=VEHICLES.find(x=>x.id===editingVehId);if(!v)return;
+    document.getElementById('deleteVehName').textContent=v.name+' ('+v.plate+')';
+    openModal('deleteVehicleModal');
+}
+
+function executeDeleteVehicle(){
+    const v=VEHICLES.find(x=>x.id===editingVehId);
+    if(!v)return;
+    const name=v.name;
+    // Unassign from any trips
+    TRIPS.forEach(t=>{if(t.vehicle_id===editingVehId)t.vehicle_id=null;});
+    // Remove maintenance logs
+    MAINT_LOGS=MAINT_LOGS.filter(l=>l.vehicleId!==editingVehId);
+    // Remove vehicle
+    const idx=VEHICLES.findIndex(x=>x.id===editingVehId);
+    if(idx>-1)VEHICLES.splice(idx,1);
+    closeModal('deleteVehicleModal');
+    closeModal('editVehicleModal');
+    renderFleetTab();
+    refreshAll();
+    showToast(`${name} deleted from fleet`,'red');
+}
+
+function addVehicle(){
+    const name=document.getElementById('newVehName').value;if(!name)return;
+    const newId=VEHICLES.length?Math.max(...VEHICLES.map(v=>v.id))+1:1;
+    VEHICLES.push({
+        id:newId,name,
+        make:document.getElementById('newVehMake').value||'Unknown',
+        year:parseInt(document.getElementById('newVehYear').value)||2024,
+        type:document.getElementById('newVehClass').value,
+        plate:document.getElementById('newVehPlate').value||'',
+        status:'Available',
+        location:document.getElementById('newVehLoc').value||'Main garage',
+        odometer:parseInt(document.getElementById('newVehOdo').value)||0,
+        nextServiceDate:'',nextServiceMiles:null,
+        cleanStatus:'Clean',lastCleaned:new Date()
+    });
+    closeModal('addVehicleModal');
+    renderFleetTab();
+    showToast(`${name} added to fleet`);
+}
+
+// Fleet filters
+document.getElementById('fleetStatusFilter').addEventListener('change',e=>{fleetStatusFilter=e.target.value;renderFleetTab();});
+document.getElementById('fleetClassFilter').addEventListener('change',e=>{fleetClassFilter=e.target.value;renderFleetTab();});
+document.getElementById('fleetMaintSoon').addEventListener('click',function(){fleetMaintSoonFilter=!fleetMaintSoonFilter;this.classList.toggle('active');renderFleetTab();});
+document.getElementById('fleetNeedsCleaning').addEventListener('click',function(){fleetCleanFilter=!fleetCleanFilter;this.classList.toggle('active');renderFleetTab();});
+document.querySelectorAll('.fleet-chart-range').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.fleet-chart-range').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        fleetChartRange=btn.dataset.fr;
+        renderFleetCharts();
+    });
+});
+
+/* ================================================================
+   ON-CALL / EXTERNAL DRIVERS
+   ================================================================ */
+let ON_CALL = [
+    {id:1,name:'Ricardo Simmons',company:'Island Rides TCI',phone:'(649) 345-6677',vehicle:'SUV',notes:'Very reliable. Available weekends. $60-80/trip.'},
+    {id:2,name:'Patricia Gardiner',company:'Independent',phone:'(649) 388-2210',vehicle:'Sedan',notes:'Airport runs only. Always on time.'},
+    {id:3,name:'Carlton Webb',company:'Webb Transport',phone:'(649) 352-9901',vehicle:'Van',notes:'Has 2 vans. Good for large groups. Rates negotiable.'},
+    {id:4,name:'Denise Hanchell',company:'Grace Bay Transfers',phone:'(649) 341-0055',vehicle:'Multiple',notes:'Full fleet — sedans, SUVs, vans. Premium rates but quality.'},
+    {id:5,name:'Andre Williams',company:'Independent',phone:'(649) 366-8834',vehicle:'SUV',notes:'Part-time only. Evenings and weekends.'},
+];
+let ocSearchVal='',ocVehicleFilter='',editingOcId=null;
+
+function renderOnCallTable(){
+    let filtered=[...ON_CALL];
+    if(ocSearchVal){const s=ocSearchVal.toLowerCase();filtered=filtered.filter(c=>c.name.toLowerCase().includes(s)||c.company.toLowerCase().includes(s));}
+    if(ocVehicleFilter)filtered=filtered.filter(c=>c.vehicle===ocVehicleFilter);
+
+    document.getElementById('onCallCount').textContent=filtered.length;
+    document.getElementById('onCallTableBody').innerHTML=filtered.map(c=>`<tr>
+        <td class="primary" style="font-weight:600">${c.name}</td>
+        <td style="font-size:11px">${c.company}</td>
+        <td class="mono" style="font-size:11px">${c.phone}</td>
+        <td>${pill(c.vehicle==='Multiple'?'Multiple':c.vehicle)}</td>
+        <td style="font-size:10px;color:var(--text-muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.notes||'—'}</td>
+        <td><div class="row-actions">
+            <a href="tel:${c.phone.replace(/[^0-9+]/g,'')}" class="row-action" style="color:var(--green);border-color:var(--green-border);text-decoration:none">Call</a>
+            <button class="row-action" onclick="openEditOnCall(${c.id})">Edit</button>
+        </div></td>
+    </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted)">No contacts found</td></tr>';
+}
+
+function addOnCallDriver(){
+    const name=document.getElementById('newOcName').value;
+    if(!name)return;
+    const newId=ON_CALL.length?Math.max(...ON_CALL.map(c=>c.id))+1:1;
+    ON_CALL.push({
+        id:newId,
+        name,
+        company:document.getElementById('newOcCompany').value||'Independent',
+        phone:document.getElementById('newOcPhone').value||'—',
+        vehicle:document.getElementById('newOcVehicle').value,
+        notes:document.getElementById('newOcNotes').value
+    });
+    closeModal('addOnCallModal');
+    renderOnCallTable();
+    showToast(`${name} added to on-call list`);
+}
+
+function openEditOnCall(id){
+    const c=ON_CALL.find(x=>x.id===id);if(!c)return;
+    editingOcId=id;
+    document.getElementById('editOcTitle').textContent=`Edit ${c.name}`;
+    document.getElementById('editOcName').value=c.name;
+    document.getElementById('editOcCompany').value=c.company;
+    document.getElementById('editOcPhone').value=c.phone;
+    document.getElementById('editOcVehicle').value=c.vehicle;
+    document.getElementById('editOcNotes').value=c.notes||'';
+    openModal('editOnCallModal');
+}
+
+function saveOnCall(){
+    const c=ON_CALL.find(x=>x.id===editingOcId);if(!c)return;
+    c.name=document.getElementById('editOcName').value;
+    c.company=document.getElementById('editOcCompany').value;
+    c.phone=document.getElementById('editOcPhone').value;
+    c.vehicle=document.getElementById('editOcVehicle').value;
+    c.notes=document.getElementById('editOcNotes').value;
+    closeModal('editOnCallModal');
+    renderOnCallTable();
+    showToast(`${c.name} updated`);
+}
+
+function deleteOnCall(){
+    ON_CALL=ON_CALL.filter(c=>c.id!==editingOcId);
+    closeModal('editOnCallModal');
+    renderOnCallTable();
+    showToast('Contact removed','red');
+}
+
+document.getElementById('onCallSearch').addEventListener('input',e=>{ocSearchVal=e.target.value;renderOnCallTable();});
+document.getElementById('onCallVehicleFilter').addEventListener('change',e=>{ocVehicleFilter=e.target.value;renderOnCallTable();});
+
+/* ================================================================
+   INIT
+   ================================================================ */
+populateDriverFilter();
+renderOverview();
+</script>
+</body>
+</html>
